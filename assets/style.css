@@ -1094,3 +1094,10 @@ main>.hero:first-child{padding-top:0}
 .filters{gap:10px}
 .filters button{font-size:15px;letter-spacing:.06em;padding:14px 20px;gap:10px}
 .filters button svg{width:18px;height:18px}
+/* activity cards like the apartment cards: name, who, short text, duration */
+.act-body{padding:26px 28px 28px;gap:0}
+.act-body h3{font-size:28px;margin-bottom:6px}
+.act-who{font-size:15px;color:var(--muted);margin-bottom:14px}
+.act-body>p:not(.act-who):not(.act-dur){font-size:15px}
+.act-dur{display:flex;align-items:center;gap:8px;margin:auto 0 0!important;padding-top:20px;font-size:15px!important;color:var(--ink)!important}
+.act-dur svg{color:var(--accent);flex:none}
