@@ -1231,3 +1231,6 @@ body.menu-open .book-float{display:none}
 .perk-pill{display:inline-flex;align-items:center;gap:10px;margin:0;padding:10px 16px;background:var(--paper);font-size:14px;color:var(--muted);transform:rotate(-1.5deg)}
 .perk-pill svg{color:var(--accent);flex:none}
 .perk-pill b{font-weight:500;color:var(--ink)}
+.perk-pill{transform:none;background:var(--taupe);color:rgba(255,255,255,.85)}
+.perk-pill svg{color:#E3D3B4}
+.perk-pill b{color:#fff}
