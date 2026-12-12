@@ -834,3 +834,15 @@ main>.hero:first-child{padding-top:0}
 .love svg{flex:none;margin-top:3px}
 .love b{display:block;font-size:20px;white-space:nowrap;margin-bottom:3px}
 .love span{display:block}
+
+/* one grid for the whole page: every section shares the same left and right edge */
+.narrow{max-width:1320px}
+.hero .inner{margin-left:0}
+/* header and score bar run wider, menu closer to the edge */
+.topbar .wrap,.site-header.hdr2 .wrap{max-width:none;padding-left:clamp(20px,3vw,48px);padding-right:clamp(20px,3vw,48px)}
+/* original logo back, centred in the header */
+.hdr2 .logo{display:flex;flex-direction:row;align-items:center;gap:16px;color:var(--logo);justify-self:center}
+.hdr2 .logo span{font-family:var(--head);font-weight:400;font-size:clamp(24px,2.4vw,34px);letter-spacing:.1em}
+.hdr2 .logo svg{display:block!important}
+.hdr2 .hdr-grid{min-height:112px}
+@media (max-width:760px){.hdr2 .logo span{font-size:18px;letter-spacing:.08em}.hdr2 .logo svg{display:none!important}.hdr2 .hdr-grid{min-height:76px}}
