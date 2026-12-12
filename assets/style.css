@@ -550,3 +550,17 @@ p{margin:0 0 1em}
 .faq-acc{max-width:820px}
 .faq-acc summary{text-transform:none;font-size:17px;letter-spacing:0;gap:24px}
 .faq-acc .body p{margin:0}
+
+/* explore tiles: borderless, arched photos */
+.tiles{gap:clamp(20px,2.4vw,36px)}
+.tile{background:none;border:0;overflow:visible;aspect-ratio:auto}
+.tile img{aspect-ratio:3/4;border-radius:999px 999px 14px 14px;transition:transform .6s ease,border-radius .6s ease}
+.tile:hover img{transform:translateY(-4px);border-radius:999px 999px 22px 22px}
+.t-txt{padding:20px 4px 0;text-align:center;align-items:center;gap:6px}
+.t-txt b{font-size:19px}
+.t-txt span{max-width:30ch}
+.t-txt::after{content:"Explore \2192";margin-top:6px;font-family:var(--btn);font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--taupe);border-bottom:1px solid transparent;transition:border-color .3s}
+.tile:hover .t-txt::after{border-bottom-color:var(--taupe)}
+.tile:hover b{text-decoration:none}
+.tile:focus-visible{outline:2px solid var(--taupe);outline-offset:6px}
+@media (prefers-reduced-motion:reduce){.tile img,.t-txt::after{transition:none}.tile:hover img{transform:none}}
