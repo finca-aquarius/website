@@ -1164,3 +1164,4 @@ h2.sec-title,.ps-head h2,.acts-head h2,.month-head h2,.g-row h2:not(:has(.script
 .ch-txt p:last-child{font-size:19px;line-height:1.75;color:#5E5852;max-width:30em}
 .chapter+.chapter{margin-top:clamp(64px,9vw,128px)}
 @media (max-width:860px){.chapter,.chapter:nth-child(even){grid-template-columns:1fr}.ch-img{max-width:320px}.ch-txt p:last-child{font-size:17px}}
+.ch-txt .ch-num{font-size:56px;line-height:.9;margin:0 0 6px;transform:rotate(-4deg);transform-origin:left bottom}
