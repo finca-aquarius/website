@@ -1223,3 +1223,7 @@ body.menu-open .book-float{display:none}
 .hdr2 .nav .nav-links a{padding:10px 0}
 /* our story: chapter label as a quiet tracked label instead of handwriting */
 .ch-txt .ch-num{font-family:var(--head);font-weight:500;font-size:13px;letter-spacing:.24em;text-transform:uppercase;color:var(--accent);line-height:1.4;transform:none;margin:0 0 14px}
+.dates-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px 48px;margin-bottom:28px}
+.dates-head h2{margin:0 0 8px}
+.dates-head .muted{margin:0}
+.dates-head .perk-note{margin:0;max-width:460px}
