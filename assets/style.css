@@ -1149,3 +1149,7 @@ h2.sec-title,.ps-head h2,.acts-head h2,.month-head h2,.g-row h2:not(:has(.script
 .testi .testi-script{color:var(--accent)!important;margin-bottom:22px!important;line-height:.9}
 .testi .link{align-self:center}
 .testi-q p{font-variant-numeric:lining-nums}
+/* our story intro: calmer sizes */
+.story-intro h2{font-size:clamp(32px,3.2vw,44px)}
+.story-intro .script{font-size:1.35em}
+.story-lead{font-family:var(--sans);font-size:17px;line-height:1.75;color:var(--muted);max-width:38em;margin-top:18px}
