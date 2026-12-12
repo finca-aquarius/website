@@ -383,6 +383,8 @@
   // two clear steps: first the arrival date, then the departure date; click a step box to change it
   function rcPick(k) {
     var e = $('rc-e'); e.textContent = ''; e.className = 'error';
+    // clicking the arrival day again clears the selection
+    if (k === rc.a) { rc.a = ''; rc.z = ''; rc.step = 'a'; rcDraw(); return; }
     if (rc.step === 'z' && rc.a && k > rc.a) {
       var note = '';
       if (Math.round((parse(k) - parse(rc.a)) / 864e5) < MIN_NIGHTS) {
