@@ -1398,3 +1398,7 @@ body.menu-open .book-float{display:none}
 .rc-step:disabled{cursor:default;opacity:.6}
 .rc-step:not(.on):not(:disabled):hover{box-shadow:inset 0 0 0 1px rgba(116,101,69,.4)}
 .rc-arrow{align-self:center;color:var(--accent);font-size:18px}
+
+/* language switch: the other languages are real links now */
+.lang-inline a{color:#B9B0A2;text-decoration:none}
+.lang-inline a:hover,.lang-inline a:focus-visible{color:var(--ink)}
