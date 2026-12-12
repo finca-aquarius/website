@@ -1227,3 +1227,4 @@ body.menu-open .book-float{display:none}
 .dates-head h2{margin:0 0 8px}
 .dates-head .muted{margin:0}
 .dates-head .perk-note{margin:0;max-width:460px}
+.story-eyebrow{color:var(--accent);letter-spacing:.24em;margin:0 0 14px}
