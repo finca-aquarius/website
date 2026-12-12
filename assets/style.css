@@ -1263,3 +1263,6 @@ body.menu-open .book-float{display:none}
 .mini svg{color:var(--accent);flex:none}
 .card .foot .price-note{display:block;font-size:14px;color:var(--muted);margin:0}
 .card .sub.room-text{color:var(--muted);line-height:1.6;margin:6px 0 4px}
+/* show description: quiet text link */
+.more-btn{font-family:var(--sans);font-style:normal;font-weight:400;font-size:14px;color:var(--muted);background-image:none;text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:4px;padding:0;margin-top:12px}
+.more-btn:hover{color:var(--ink)}

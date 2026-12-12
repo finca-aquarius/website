@@ -86,7 +86,7 @@
         '<li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16"/><path d="M4 9h5V4"/></svg>54 m&sup2;</li>' +
         '<li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5a10 10 0 0 1 14 0M8 15.5a6 6 0 0 1 8 0"/><circle cx="12" cy="19" r="1"/></svg>Fast wifi</li>' +
         '</ul>' +
-        '<button class="more-btn" type="button">About this apartment</button>' +
+        '<button class="more-btn" type="button">Show description</button>' +
         '<div class="foot"><div class="price">' + price + '</div>' + cta + '</div></div>';
       el.querySelector('.photo').addEventListener('click', function () { openGallery(idx, 0); });
       el.querySelector('.more-btn').addEventListener('click', function () { openDetail(idx); });
