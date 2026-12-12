@@ -1018,3 +1018,7 @@ main>.hero:first-child{padding-top:0}
 #overview[data-view-only] .cell{cursor:default}
 #overview[data-view-only] .cell:hover{outline:0}
 .avail-sec .overview{border:0}
+.price-notes{margin-top:34px;font-size:16px;color:var(--ink);justify-content:space-between;gap:16px 28px}
+.price-notes li{gap:12px}
+.price-notes svg{width:24px;height:24px}
+@media (max-width:900px){.price-notes{justify-content:flex-start;flex-direction:column}}
