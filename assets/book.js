@@ -98,7 +98,7 @@
         price = '<span class="from">$ ' + p.avg + ' <small class="from-pre">' + T('a night') + '</small></span><small>' + T('{n} nights, about $ {t} in total', { n: nights, t: p.total.toLocaleString('en-US') }) + (p.note ? ', ' + p.note : '') + '</small>';
       } else if (res && res.error) {
         badge = '<span class="badge no"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg>' + (res.error.code === 'UNAVAILABLE' ? T('Not available on these dates') : T('Not possible:') + ' ' + res.error.message) + '</span>';
-        cta = '<a class="btn btn-soft" href="#flexible">' + T('See other dates') + '</a>'; price = ''; el_state = 'is-unavailable';
+        cta = '<button class="btn btn-soft rc-open" type="button">' + T('See other dates') + '</button>'; price = ''; el_state = 'is-unavailable';
       } else if (res === 'offline') {
         badge = '<span class="badge">' + T('Check on the next step') + '</span>';
         cta = '<a class="btn taupe" href="' + bookUrl(room.id, ci, co) + '">' + T('Book now') + '</a>';
@@ -121,6 +121,7 @@
         '<div class="foot">' + (price ? '<div class="price">' + price + '</div>' : '') + cta + '</div></div>';
       el.querySelector('.photo').addEventListener('click', function () { openGallery(idx, 0); });
       el.querySelector('.more-btn').addEventListener('click', function () { openDetail(idx); });
+      var rco = el.querySelector('.rc-open'); if (rco) rco.addEventListener('click', function () { openRoomCal(idx, ci); });
       $('cards').appendChild(el);
     });
   }
@@ -286,6 +287,115 @@
     if ($('checkin')) $('d-book').onclick = function () { hide($('detail')); };
     else $('d-book').href = 'book.html?room=' + r.id + '#dates';
     show($('detail'));
+  }
+
+  /* ---------- availability pop-up for one apartment ---------- */
+  var rc = { idx: 0, y: 0, m: 0, a: '', z: '', data: {} };
+  function rcModal() {
+    var m = $('roomcal');
+    if (m) return m;
+    m = document.createElement('div');
+    m.className = 'modal'; m.id = 'roomcal'; m.hidden = true;
+    m.innerHTML = '<div class="sheet rc-sheet" role="dialog" aria-modal="true" aria-labelledby="rc-name">' +
+      '<div class="rc-top"><div><h3 id="rc-name"></h3><p class="muted" id="rc-hint"></p></div>' +
+      '<button class="close" type="button" data-close aria-label="' + T('Close') + '">&times;</button></div>' +
+      '<div class="rc-nav"><button type="button" class="dp-nav" id="rc-prev" aria-label="' + T('Previous month') + '">&#8249;</button>' +
+      '<button type="button" class="dp-nav" id="rc-next" aria-label="' + T('Next month') + '">&#8250;</button></div>' +
+      '<div class="rc-months" id="rc-months"></div>' +
+      '<div class="legend rc-legend"><span><i class="lg-free"></i>' + T('Free') + '</span><span><i class="lg-booked"></i>' + T('Booked') + '</span><span><i class="lg-sel"></i>' + T('Your stay') + '</span></div>' +
+      '<div class="rc-foot"><div><div class="t" id="rc-t"></div><div class="error" id="rc-e" role="alert"></div></div>' +
+      '<a class="btn taupe" id="rc-book" href="#" aria-disabled="true">' + T('Book now') + '</a></div></div>';
+    document.body.appendChild(m);
+    m.addEventListener('click', function (ev) {
+      if (ev.target === m || ev.target.closest('[data-close]')) { hide(m); return; }
+      var d = ev.target.closest('.rc-day');
+      if (d && !d.disabled) rcPick(d.dataset.d);
+    });
+    m.addEventListener('keydown', function (ev) { if (ev.key === 'Escape') hide(m); });
+    m.querySelector('#rc-prev').addEventListener('click', function () { var t = today(); if (rc.y === t.getFullYear() && rc.m === t.getMonth()) return; rc.m--; if (rc.m < 0) { rc.m = 11; rc.y--; } rcLoad(); });
+    m.querySelector('#rc-next').addEventListener('click', function () { rc.m++; if (rc.m > 11) { rc.m = 0; rc.y++; } rcLoad(); });
+    m.querySelector('#rc-book').addEventListener('click', function (ev) { if (!rc.z) { ev.preventDefault(); $('rc-e').textContent = rc.a ? T('Now click your departure day in the calendar.') : T('Click your arrival day in the calendar first.'); } });
+    return m;
+  }
+  function rcInfo(key) {
+    var res = rc.data[key.slice(0, 7)];
+    if (!res) return null;
+    return (res.rooms || {})[D.rooms[rc.idx].id] || {};
+  }
+  function rcFree(key) { var i = rcInfo(key); return !i || (i.booked || []).indexOf(key) < 0; }
+  function rcLoad() {
+    var y2 = rc.m === 11 ? rc.y + 1 : rc.y, m2 = (rc.m + 1) % 12;
+    rcDraw();
+    [[rc.y, rc.m], [y2, m2]].forEach(function (p) {
+      var k = ym(p[0], p[1]);
+      if (rc.data[k]) return;
+      month(p[0], p[1]).then(function (res) { rc.data[k] = res; rcDraw(); }, function () { rc.data[k] = { failed: true }; rcDraw(); });
+    });
+    var t = today(); $('rc-prev').disabled = rc.y === t.getFullYear() && rc.m === t.getMonth();
+  }
+  function rcMonth(y, m) {
+    var dim = new Date(y, m + 1, 0).getDate(), lead = (new Date(y, m, 1).getDay() + 6) % 7, t = today();
+    var res = rc.data[ym(y, m)];
+    var h = '<div class="rc-month"><div class="dp-title">' + MONTHS[m] + ' ' + y + '</div><div class="rc-grid">';
+    for (var w = 0; w < 7; w++) h += '<span class="dp-wd">' + (function (i) { var s = new Date(2026, 0, 5 + i).toLocaleDateString(LANG, { weekday: 'short' }); return (s.charAt(0).toUpperCase() + s.slice(1)).slice(0, 2); })(w) + '</span>';
+    for (var i = 0; i < lead; i++) h += '<span></span>';
+    for (var d = 1; d <= dim; d++) {
+      var date = new Date(y, m, d), k = iso(date), cls = 'rc-day cell', dis = false;
+      if (date < t) { cls += ' past'; dis = true; }
+      else if (!res) cls += ' loading';
+      else if (res.failed) cls += ' unknown';
+      else {
+        var info = (res.rooms || {})[D.rooms[rc.idx].id] || {}, mark = (info.days || {})[k] || '';
+        if ((info.booked || []).indexOf(k) > -1) { cls += ' booked' + (mark === 'a' ? ' arrive' : ''); }
+        else if (mark === 'm') cls += ' depart';
+      }
+      if (rc.a && !rc.z && k === rc.a) cls += ' sel sel-in';
+      else if (rc.z && k >= rc.a && k < rc.z) cls += ' sel' + (k === rc.a ? ' sel-in' : '');
+      else if (rc.z && k === rc.z) cls += ' sel-out';
+      h += '<button type="button" class="' + cls + '" data-d="' + k + '"' + (dis ? ' disabled' : '') + ' aria-label="' + nice(date) + '"><span>' + d + '</span></button>';
+    }
+    return h + '</div></div>';
+  }
+  function rcDraw() {
+    var y2 = rc.m === 11 ? rc.y + 1 : rc.y, m2 = (rc.m + 1) % 12, room = D.rooms[rc.idx];
+    $('rc-months').innerHTML = rcMonth(rc.y, rc.m) + rcMonth(y2, m2);
+    $('rc-hint').textContent = !rc.a || rc.z ? T('Click your arrival day, then your departure day.') + ' ' + T('Minimum stay 2 nights') + '.' : T('Now click your departure day in the calendar.');
+    var link = $('rc-book');
+    if (rc.z) {
+      var n = Math.round((parse(rc.z) - parse(rc.a)) / 864e5), p = perNight(parse(rc.a), n, 2);
+      $('rc-t').textContent = T('Arrive {a}, leave {b}', { a: nice(parse(rc.a)), b: nice(parse(rc.z)) }) + ' · ' + T('{n} nights', { n: n }) + ' · $ ' + p.avg + ' ' + T('a night');
+      link.href = bookUrl(room.id, rc.a, rc.z); link.removeAttribute('aria-disabled');
+    } else {
+      $('rc-t').textContent = rc.a ? T('{room}, arrive {date}', { room: room.name, date: nice(parse(rc.a)) }) : T('No dates selected yet');
+      link.href = '#'; link.setAttribute('aria-disabled', 'true');
+    }
+  }
+  function rcPick(k) {
+    var e = $('rc-e'); e.textContent = '';
+    if (rc.a && rc.z && k !== rc.a) {
+      var a2 = k < rc.a ? k : rc.a, z2 = k < rc.a ? rc.z : k;
+      if (Math.round((parse(z2) - parse(a2)) / 864e5) < MIN_NIGHTS) { e.textContent = T('The minimum stay is {n} nights.', { n: MIN_NIGHTS }); return; }
+      for (var y = parse(a2); y < parse(z2); y = addDays(y, 1)) if (!rcFree(iso(y))) { e.textContent = T('There is a booked night in between, so your stay stays as it was.'); return; }
+      rc.a = a2; rc.z = z2; rcDraw(); return;
+    }
+    if (rc.a && !rc.z && k > rc.a) {
+      if (Math.round((parse(k) - parse(rc.a)) / 864e5) < MIN_NIGHTS) { e.textContent = T('The minimum stay is {n} nights. Choose a later departure day.', { n: MIN_NIGHTS }); return; }
+      for (var x = parse(rc.a); x < parse(k); x = addDays(x, 1)) if (!rcFree(iso(x))) { e.textContent = T('There is a booked night in between. Choose an earlier departure day.'); return; }
+      rc.z = k;
+    } else {
+      if (!rcFree(k)) { e.textContent = T('That night is already booked. Choose another arrival day.'); return; }
+      rc.a = k; rc.z = '';
+    }
+    rcDraw();
+    if (rc.z) check(D.rooms[rc.idx].id, rc.a, rc.z).then(function (j) { if (j && !j.available && j.error) e.textContent = T('These dates cannot be booked together. Try other dates.'); }, function () {});
+  }
+  function openRoomCal(idx, start) {
+    var m = rcModal(), base = start ? parse(start) : today();
+    if (rc.idx !== idx) { rc.a = ''; rc.z = ''; }
+    rc.idx = idx; rc.y = base.getFullYear(); rc.m = base.getMonth();
+    $('rc-name').textContent = T('When is {room} free?', { room: D.rooms[idx].name });
+    $('rc-e').textContent = '';
+    rcLoad(); show(m);
   }
 
   /* ---------- wire up (each part only when it is on the page) ---------- */
