@@ -27,26 +27,33 @@
     return 'https://www.huurkalender.nl/vacancy/booking/nieuw-' + id + '.html?book_start=' + a + '&book_end=' + b;
   }
 
-  /* ---------- Huurkalender API ---------- */
+  /* ---------- Huurkalender, via our own availability function ---------- */
+  // On the live site D.api points to /.netlify/functions/availability, which
+  // asks Huurkalender once and caches the answer. Without it (local preview)
+  // a single stay is still checked directly; the month overview then shows
+  // as "unknown" instead of sending dozens of requests.
   var cache = {};
+  function getJSON(url) {
+    return fetch(url).then(function (r) { if (!r.ok) throw new Error('http ' + r.status); return r.json(); });
+  }
   function check(id, checkin, checkout) {
     var key = id + checkin + checkout;
     if (!cache[key]) {
-      cache[key] = fetch(API + id + '.json?checkin=' + checkin + '&checkout=' + checkout)
-        .then(function (r) { if (!r.ok) throw new Error('http'); return r.json(); });
+      var direct = function () { return getJSON(API + id + '.json?checkin=' + checkin + '&checkout=' + checkout); };
+      cache[key] = D.api
+        ? getJSON(D.api + '?room=' + id + '&checkin=' + checkin + '&checkout=' + checkout).catch(direct)
+        : direct();
     }
     return cache[key];
   }
-  function pool(tasks, size) {
-    var i = 0, out = new Array(tasks.length);
-    function next() {
-      if (i >= tasks.length) return Promise.resolve();
-      var k = i++;
-      return tasks[k]().then(function (v) { out[k] = v; }, function () { out[k] = null; }).then(next);
+  function month(y, m) {
+    var key = 'm' + y + '-' + m;
+    if (!cache[key]) {
+      var ym = y + '-' + String(m + 1).padStart(2, '0');
+      cache[key] = D.api ? getJSON(D.api + '?month=' + ym) : Promise.reject(new Error('no api'));
+      cache[key].catch(function () { delete cache[key]; });
     }
-    var runners = [];
-    for (var n = 0; n < size; n++) runners.push(next());
-    return Promise.all(runners).then(function () { return out; });
+    return cache[key];
   }
 
   /* ---------- cards (know your dates) ---------- */
@@ -119,32 +126,20 @@
   function loadMonth() {
     var dim = new Date(ov.y, ov.m + 1, 0).getDate();
     $('month-label').textContent = MONTHS[ov.m] + ' ' + ov.y;
-    ov.nights = {};
+    ov.nights = {}; ov.failed = false;
     drawOverview(true);
-    var first = new Date(ov.y, ov.m, 1);
-    var tasks = [];
-    D.rooms.forEach(function (room) {
-      for (var i = -1; i < dim; i++) {
-        (function (d) {
-          tasks.push(function () {
-            return check(room.id, iso(d), iso(addDays(d, 2))).then(function (j) { return { id: room.id, d: iso(d), ok: !!j.available }; });
-          });
-        })(addDays(first, i));
-      }
-    });
     var token = ov.y * 12 + ov.m;
-    pool(tasks, 8).then(function (res) {
+    month(ov.y, ov.m).then(function (res) {
       if (token !== ov.y * 12 + ov.m) return;
-      var win = {}, failed = 0;
-      res.forEach(function (r) { if (!r) { failed++; return; } win[r.id + r.d] = r.ok; });
       D.rooms.forEach(function (room) {
+        var booked = ((res.rooms || {})[room.id] || {}).booked || [];
         ov.nights[room.id] = {};
-        for (var dd = 1; dd <= dim; dd++) {
-          var d = new Date(ov.y, ov.m, dd);
-          ov.nights[room.id][dd] = !!(win[room.id + iso(d)] || win[room.id + iso(addDays(d, -1))]);
-        }
+        for (var d = 1; d <= dim; d++) ov.nights[room.id][d] = booked.indexOf(iso(new Date(ov.y, ov.m, d))) < 0;
       });
-      ov.failed = failed === res.length;
+      drawOverview(false);
+    }, function () {
+      if (token !== ov.y * 12 + ov.m) return;
+      ov.failed = true;
       drawOverview(false);
     });
   }

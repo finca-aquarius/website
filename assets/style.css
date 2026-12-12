@@ -1268,3 +1268,5 @@ body.menu-open .book-float{display:none}
 .more-btn:hover{color:var(--ink)}
 #dates .search input,#dates .search select{font-family:var(--sans);font-weight:300;font-size:15px;color:#4A4540;letter-spacing:.02em}
 #dates .search input,#dates .search select{font-weight:400;color:var(--ink)}
+/* flexible calendar: no grey block behind the grid on the white section */
+#flexible .overview{background:none;padding:8px 0 0;border:0}
