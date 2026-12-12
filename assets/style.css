@@ -846,3 +846,12 @@ main>.hero:first-child{padding-top:0}
 .hdr2 .logo svg{display:block!important}
 .hdr2 .hdr-grid{min-height:112px}
 @media (max-width:760px){.hdr2 .logo span{font-size:18px;letter-spacing:.08em}.hdr2 .logo svg{display:none!important}.hdr2 .hdr-grid{min-height:76px}}
+.split .getting-here{margin:26px 0 30px;background:var(--paper)}
+.story-txt .love{margin-bottom:32px}
+/* welcome: glance cards at natural height, centred against the text */
+.split:has(.glance){align-items:center}
+.split>.glance{padding-top:0;padding-bottom:0;display:block}
+.glance-cards{grid-auto-rows:auto}
+.glance-cards li{justify-content:flex-start;min-height:0;padding:30px 26px 32px}
+.glance-cards .gl-icon{margin-bottom:22px}
+.love b{font-variant-numeric:lining-nums}
