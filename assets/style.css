@@ -1347,3 +1347,6 @@ body.menu-open .book-float{display:none}
 .cell.booked:not(.arrive):hover,.cell.past:hover,#overview[data-view-only] .cell:hover{box-shadow:none}
 .card .foot .from .from-pre{display:inline;margin:0 0 0 4px;font-size:14px}
 .card .foot .from .from-pre.from-first{margin:0 4px 0 0}
+/* apartments page: cards sit on white, so they get the grey-beige card colour */
+.sec-white .cards-browse .card{background:var(--bg)}
+.cards-browse .card .foot{margin-top:auto}

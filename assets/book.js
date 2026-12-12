@@ -85,7 +85,7 @@
       var price = '<small class="price-note">Price on the next step</small>';
       if (browse) {
         cta = '<a class="btn taupe" href="book.html?room=' + room.id + '#dates">Check availability</a>';
-        price = '<span class="from"><small class="from-pre from-first">From</small> $ ' + lowest() + ' <small class="from-pre">a night</small></span><small>for 2 guests</small>';
+        price = '';
       }
       if (browse) badge = '';
       else if (res === 'loading') badge = '<span class="badge">Checking…</span>';
@@ -116,7 +116,7 @@
         '<li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5a10 10 0 0 1 14 0M8 15.5a6 6 0 0 1 8 0"/><circle cx="12" cy="19" r="1"/></svg>Fast wifi</li>' +
         '</ul>' +
         '<button class="more-btn" type="button">Show description</button>' +
-        '<div class="foot"><div class="price">' + price + '</div>' + cta + '</div></div>';
+        '<div class="foot">' + (price ? '<div class="price">' + price + '</div>' : '') + cta + '</div></div>';
       el.querySelector('.photo').addEventListener('click', function () { openGallery(idx, 0); });
       el.querySelector('.more-btn').addEventListener('click', function () { openDetail(idx); });
       $('cards').appendChild(el);
