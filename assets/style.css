@@ -1200,3 +1200,23 @@ body.menu-open .book-float{display:none}
 .nav-links .nl-t{font-size:28px}
 .nav-photo{height:clamp(80px,13vh,150px)}
 @media (max-height:860px){.nav-photo{display:none}}
+
+/* booking page, final pass */
+#dates .cards{gap:20px;margin-top:32px}
+.card .photo{cursor:default}
+.card .photo img{aspect-ratio:4/3}
+.card .body{padding:26px 28px 28px;gap:6px}
+.card h3{margin:6px 0 2px}
+.card .sub{font-size:15px}
+.card .sub.rating{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--soft)}
+.card .sub.rating .stars{font-size:13px}
+.card .foot{padding-top:22px;align-items:flex-end}
+.card .foot .price small{display:block;font-size:13px;color:var(--muted);margin-top:2px}
+.card .foot .from{font-family:var(--display);font-weight:500;font-size:22px;color:var(--ink);font-variant-numeric:lining-nums}
+.know-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:28px}
+.know-head h2{margin:0}
+.know-panel{background:var(--paper);padding:clamp(32px,3.6vw,52px) clamp(28px,3.4vw,50px)}
+.book-know{grid-template-columns:repeat(3,minmax(0,1fr))}
+.book-know span a{color:var(--ink);text-underline-offset:3px}
+@media (max-width:900px){.book-know{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.book-know{grid-template-columns:1fr}}

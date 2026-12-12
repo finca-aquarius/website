@@ -64,7 +64,7 @@
       else if (res && res.available) {
         badge = '<span class="badge ok">Available for your dates</span>';
         cta = '<a class="btn taupe" href="' + (res.booking_url || bookUrl(room.id, ci, co)) + '">Book now</a>';
-        price = nights + (nights === 1 ? ' night' : ' nights') + '<small>price on the next step</small>';
+        price = '<span class="from">' + nights + (nights === 1 ? ' night' : ' nights') + '</span><small>Price on the next step</small>';
       } else if (res && res.error) {
         badge = '<span class="badge no">' + (res.error.code === 'UNAVAILABLE' ? 'Not available on these dates' : 'Not possible: ' + res.error.message) + '</span>';
         cta = '<a class="link" href="#flexible">See other dates</a>';
@@ -75,14 +75,10 @@
       var el = document.createElement('article');
       el.className = 'card';
       el.innerHTML =
-        '<button class="photo" type="button" aria-label="Open photo gallery of ' + room.name + '"><img src="' + room.img + '" alt="' + room.name + '" loading="lazy">' +
-        '<span class="chip"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Gallery · ' + D.photos.length + ' photos</span></button>' +
-        '<div class="body">' + badge + '<h3>' + room.name + '</h3><p class="sub">' + room.view + ' · 2 guests + extra bed · ' + room.rating + '</p>' +
-        '<p class="sub">' + room.text + '</p>' +
-        '<button class="link-btn" type="button" style="align-self:flex-start">Show description</button>' +
+        '<div class="photo"><img src="' + room.img + '" alt="' + room.name + '" loading="lazy"></div>' +
+        '<div class="body">' + badge + '<h3>' + room.name + '</h3><p class="sub">' + room.view + '</p>' +
+        '<p class="sub rating"><span class="stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span> ' + room.rating + '</p>' +
         '<div class="foot"><div class="price">' + price + '</div>' + cta + '</div></div>';
-      el.querySelector('.photo').addEventListener('click', function () { openGallery(idx, 0); });
-      el.querySelector('.link-btn').addEventListener('click', function () { openDetail(idx); });
       $('cards').appendChild(el);
     });
   }
