@@ -2,8 +2,9 @@
   --bg:#F5F3EF;--paper:#FFFDF9;--ink:#2E2C2B;--muted:#5E5850;--soft:#857D73;
   --line:#2E2C2B;--hair:#DAD5CC;--taupe:#746545;--logo:#6B5B4B;
   --free:#DCE8D2;--free-line:#A9C196;
-  --sans:futura-pt,Jost,Futura,"Century Gothic",sans-serif;
-  --btn:Bitter,Georgia,serif;--quote:"Cormorant Garamond",Georgia,serif;
+  --sans:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --head:Outfit,"DM Sans",system-ui,sans-serif;
+  --btn:Outfit,"DM Sans",system-ui,sans-serif;--quote:"Cormorant Garamond",Georgia,serif;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -554,3 +555,14 @@ p{margin:0 0 1em}
 
 /* score band under the hero: no bottom border */
 .ratings{border-bottom:0}
+
+/* typography: Outfit for headings and labels, DM Sans for text */
+body{font-weight:400}
+h1,h2,h3,.logo span,.t-txt b,.apt-body b,.glance-cards b,.amen b,.deals b,.story-points b,.facts-strip b,.steps b,.perk-banner b,.acc summary,.nav a,.pf-name{font-family:var(--head)}
+h1,h2,h3{font-weight:400;letter-spacing:.02em}
+.logo span{font-weight:400;letter-spacing:.04em}
+.btn{font-weight:500;letter-spacing:.06em}
+.faq-acc summary{font-family:var(--sans)}
+
+/* home tiles: text area in the page grey */
+.tile{background:var(--bg)}
