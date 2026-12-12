@@ -1022,3 +1022,6 @@ main>.hero:first-child{padding-top:0}
 .price-notes li{gap:12px}
 .price-notes svg{width:24px;height:24px}
 @media (max-width:900px){.price-notes{justify-content:flex-start;flex-direction:column}}
+/* intro text next to the glance panel: narrower measure, more air above the button */
+.split:has(.glance)>div:first-child>p:not(:has(.btn)){max-width:30em}
+.split:has(.glance)>div:first-child>p:has(.btn){margin-top:36px}
