@@ -2,8 +2,8 @@
 import re, json, html, os, sys
 import pathlib; ROOT=str(pathlib.Path(__file__).resolve().parents[2])+'/'
 PAGES=['index','apartments','kitchen','activities','camping','culture','book']
-LANGS=['nl','de','es']
-NAMES={'en':'English','nl':'Nederlands','de':'Deutsch','es':'Español'}
+LANGS=['nl','de','es','fr']
+NAMES={'en':'English','nl':'Nederlands','de':'Deutsch','es':'Español','fr':'Français'}
 def load(*files):
     d={}
     for f in files:
@@ -11,7 +11,7 @@ def load(*files):
             line=line.rstrip('\n')
             if not line.strip(): continue
             parts=[p.strip() for p in line.split(' || ')]
-            if len(parts)!=4: sys.exit('bad line: '+line[:80])
+            if len(parts)!=len(LANGS)+1: sys.exit('bad line: '+line[:80])
             d[parts[0]]=dict(zip(LANGS,parts[1:]))
     return d
 HT=load(*[str(pathlib.Path(__file__).parent/f) for f in ('t_html1.txt','t_html2.txt','t_js.txt')])
@@ -40,7 +40,7 @@ def tr_attr(m,lang,page):
 
 def lang_switch(page,cur):
     out=[]
-    for l in ['en','nl','de','es']:
+    for l in ['en','nl','de','es','fr']:
         if l==cur: out.append(f'<span class="on" lang="{l}" aria-current="true">{l.upper()}</span>'); continue
         if cur=='en': href=f'{l}/{page}.html'
         else: href=f'../{page}.html' if l=='en' else f'../{l}/{page}.html'
@@ -52,7 +52,7 @@ def fix_switch(h,page,cur):
                   lambda m: m.group(1)+m.group(2)+m.group(3)+lang_switch(page,cur)+m.group(4), h, flags=re.S)
 
 def add_head(h,page,cur):
-    alts=''.join(f'<link rel="alternate" hreflang="{l}" href="{("" if cur=="en" else "../")+("" if l=="en" else l+"/")+page}.html">' for l in ['en','nl','de','es'])
+    alts=''.join(f'<link rel="alternate" hreflang="{l}" href="{("" if cur=="en" else "../")+("" if l=="en" else l+"/")+page}.html">' for l in ['en','nl','de','es','fr'])
     h=re.sub(r'<link rel="alternate" hreflang[^>]*>','',h)
     return h.replace('</head>',alts+'\n</head>',1)
 
