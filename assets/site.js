@@ -30,6 +30,13 @@
       if (ev.key === 'ArrowRight') rs.scrollBy({ left: rs.clientWidth * 0.9, behavior: 'smooth' });
       if (ev.key === 'ArrowLeft') rs.scrollBy({ left: -rs.clientWidth * 0.9, behavior: 'smooth' });
     });
+    var navBtns = document.querySelectorAll('.slider-nav button');
+    var edge = function () {
+      navBtns.forEach(function (b) {
+        b.disabled = +b.dataset.dir < 0 ? rs.scrollLeft < 4 : rs.scrollLeft + rs.clientWidth > rs.scrollWidth - 4;
+      });
+    };
+    rs.addEventListener('scroll', edge); window.addEventListener('resize', edge); edge();
   }
   document.querySelectorAll('.gcard').forEach(function (c) {
     var t = c.querySelector('.gc-text'), m = c.querySelector('.gc-more');
@@ -49,18 +56,3 @@ document.querySelectorAll('.filters button').forEach(function (b) {
   });
 });
 
-// home hero photo slider
-(function () {
-  var box = document.getElementById('hero-slides');
-  if (!box) return;
-  var n = box.children.length, cnt = document.getElementById('hs-count');
-  var cur = function () { return Math.round(box.scrollLeft / box.clientWidth); };
-  var go = function (i) { i = (i + n) % n; box.scrollTo({ left: i * box.clientWidth, behavior: 'smooth' }); };
-  document.getElementById('hs-prev').addEventListener('click', function () { go(cur() - 1); });
-  document.getElementById('hs-next').addEventListener('click', function () { go(cur() + 1); });
-  box.addEventListener('scroll', function () { cnt.textContent = (cur() + 1) + ' / ' + n; });
-  box.addEventListener('keydown', function (e) {
-    if (e.key === 'ArrowRight') { e.preventDefault(); go(cur() + 1); }
-    if (e.key === 'ArrowLeft') { e.preventDefault(); go(cur() - 1); }
-  });
-})();
