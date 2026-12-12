@@ -1148,3 +1148,4 @@ h2.sec-title,.ps-head h2,.acts-head h2,.month-head h2,.g-row h2:not(:has(.script
 .testi-name{font-weight:500;color:var(--ink)}
 .testi .testi-script{color:var(--accent)!important;margin-bottom:22px!important;line-height:.9}
 .testi .link{align-self:center}
+.testi-q p{font-variant-numeric:lining-nums}
