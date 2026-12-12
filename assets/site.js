@@ -48,3 +48,19 @@ document.querySelectorAll('.filters button').forEach(function (b) {
     document.querySelectorAll('.act').forEach(function (a) { a.hidden = f !== 'all' && a.dataset.cat !== f; });
   });
 });
+
+// home hero photo slider
+(function () {
+  var box = document.getElementById('hero-slides');
+  if (!box) return;
+  var n = box.children.length, cnt = document.getElementById('hs-count');
+  var cur = function () { return Math.round(box.scrollLeft / box.clientWidth); };
+  var go = function (i) { i = (i + n) % n; box.scrollTo({ left: i * box.clientWidth, behavior: 'smooth' }); };
+  document.getElementById('hs-prev').addEventListener('click', function () { go(cur() - 1); });
+  document.getElementById('hs-next').addEventListener('click', function () { go(cur() + 1); });
+  box.addEventListener('scroll', function () { cnt.textContent = (cur() + 1) + ' / ' + n; });
+  box.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowRight') { e.preventDefault(); go(cur() + 1); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); go(cur() - 1); }
+  });
+})();

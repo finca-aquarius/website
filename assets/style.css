@@ -593,3 +593,26 @@ h3{font-family:var(--head);text-transform:uppercase;letter-spacing:.16em;font-si
 .hero h1.hero-title{font-family:var(--display);font-weight:500;color:var(--ink);font-size:clamp(30px,2.9vw,42px);line-height:1.1;text-shadow:none;margin:0}
 .hero h1.hero-title .script{font-size:1.75em;margin:0 0 .12em .3em}
 .hero-eyebrow{color:var(--soft)}
+
+/* home hero: three photos to slide through */
+.hero::after{pointer-events:none}
+.hero .wrap{pointer-events:none}
+.hero .inner{pointer-events:auto}
+.hero-slides{position:absolute;inset:0;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;outline:0}
+.hero-slides::-webkit-scrollbar{display:none}
+.hero-slides img{flex:0 0 100%;min-width:0;width:100%;height:100%;object-fit:cover;object-position:center 55%;scroll-snap-align:start}
+.hero-ctrl{position:absolute;right:clamp(16px,4vw,64px);bottom:clamp(16px,4vw,40px);z-index:2;display:flex;align-items:center;gap:10px;background:var(--bg);padding:6px;font-family:var(--head);font-size:13px;letter-spacing:.12em;color:var(--ink)}
+.hero-ctrl button{width:44px;height:44px;border:0;background:transparent;font-size:24px;line-height:1;cursor:pointer;color:var(--ink)}
+.hero-ctrl button:hover{background:#E8E4DD}
+.hero-ctrl span{min-width:44px;text-align:center}
+@media (max-width:760px){.hero-ctrl{bottom:auto;top:16px;right:16px}}
+
+/* home hero: centred, no panel, handwritten greeting on top */
+.hero:has(.hero-center){align-items:center;justify-content:center;padding:0}
+.hero:has(.hero-center)::after{background:radial-gradient(ellipse 60% 55% at 50% 50%,rgba(20,17,14,.42),rgba(20,17,14,.12) 70%,rgba(20,17,14,.05))}
+.hero .inner.hero-center{max-width:760px;margin:0 auto;padding:0 20px;text-align:center;background:none;color:#fff;display:flex;flex-direction:column;align-items:center}
+.hero-script{font-family:var(--script);color:#F4EBDD;font-size:clamp(72px,9vw,128px);line-height:.8;margin:0 0 .12em;transform:rotate(-4deg);text-shadow:0 2px 18px rgba(0,0,0,.25)}
+.hero h1.hero-title{font-family:var(--display);font-weight:500;color:#fff;font-size:clamp(24px,2.3vw,34px);line-height:1.25;max-width:24ch;margin:0 0 22px;text-shadow:0 2px 14px rgba(0,0,0,.35)}
+.hero-center .hero-eyebrow{color:rgba(255,255,255,.88);font-size:12px;letter-spacing:.32em;margin:0;text-shadow:0 1px 8px rgba(0,0,0,.3)}
+.hero-center .hero-eyebrow::before,.hero-center .hero-eyebrow::after{content:"";display:inline-block;width:36px;height:1px;background:rgba(255,255,255,.6);vertical-align:middle;margin:0 14px}
+@media (max-width:520px){.hero-center .hero-eyebrow::before,.hero-center .hero-eyebrow::after{display:none}}
