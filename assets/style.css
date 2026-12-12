@@ -564,3 +564,6 @@ p{margin:0 0 1em}
 .tile:hover b{text-decoration:none}
 .tile:focus-visible{outline:2px solid var(--taupe);outline-offset:6px}
 @media (prefers-reduced-motion:reduce){.tile img,.t-txt::after{transition:none}.tile:hover img{transform:none}}
+
+/* score band under the hero: no bottom border */
+.ratings{border-bottom:0}
