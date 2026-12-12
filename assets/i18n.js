@@ -94,7 +94,10 @@
 "Departure": "Vertrek",
 "Now choose your departure date.": "Kies nu je vertrekdatum.",
 "Your dates are set. Click Arrival or Departure to change them.": "Je data staan klaar. Klik op Aankomst of Vertrek om ze te wijzigen.",
-"First choose your arrival date.": "Kies eerst je aankomstdatum."
+"First choose your arrival date.": "Kies eerst je aankomstdatum.",
+"The night of {date} is already booked, so your stay now ends on {date}.": "De nacht van {date} is al bezet, dus je verblijf eindigt nu op {date}.",
+"From {date} only {n} night is free, and the minimum stay is {min} nights. Choose another arrival day.": "Vanaf {date} is maar {n} nacht vrij, en je verblijft minimaal {min} nachten. Kies een andere aankomstdag.",
+"{date} is already booked. Choose a green day to arrive.": "{date} is al bezet. Kies een groene dag om aan te komen."
 },
 "de": {
 "1 bedroom · 2 guests + extra bed": "1 Schlafzimmer · 2 Gäste + Zustellbett",
@@ -188,7 +191,10 @@
 "Departure": "Abreise",
 "Now choose your departure date.": "Wählen Sie jetzt Ihr Abreisedatum.",
 "Your dates are set. Click Arrival or Departure to change them.": "Ihre Daten stehen fest. Klicken Sie auf Anreise oder Abreise, um sie zu ändern.",
-"First choose your arrival date.": "Wählen Sie zuerst Ihr Anreisedatum."
+"First choose your arrival date.": "Wählen Sie zuerst Ihr Anreisedatum.",
+"The night of {date} is already booked, so your stay now ends on {date}.": "Die Nacht vom {date} ist schon belegt, daher endet Ihr Aufenthalt jetzt am {date}.",
+"From {date} only {n} night is free, and the minimum stay is {min} nights. Choose another arrival day.": "Ab dem {date} ist nur {n} Nacht frei, der Mindestaufenthalt beträgt {min} Nächte. Wählen Sie einen anderen Anreisetag.",
+"{date} is already booked. Choose a green day to arrive.": "Der {date} ist schon belegt. Wählen Sie einen grünen Tag für die Anreise."
 },
 "es": {
 "1 bedroom · 2 guests + extra bed": "1 dormitorio · 2 huéspedes + cama extra",
@@ -282,7 +288,10 @@
 "Departure": "Salida",
 "Now choose your departure date.": "Ahora elija su fecha de salida.",
 "Your dates are set. Click Arrival or Departure to change them.": "Sus fechas están listas. Haga clic en Llegada o Salida para cambiarlas.",
-"First choose your arrival date.": "Primero elija su fecha de llegada."
+"First choose your arrival date.": "Primero elija su fecha de llegada.",
+"The night of {date} is already booked, so your stay now ends on {date}.": "La noche del {date} ya está ocupada, así que su estadía termina el {date}.",
+"From {date} only {n} night is free, and the minimum stay is {min} nights. Choose another arrival day.": "Desde el {date} solo hay {n} noche libre, y la estadía mínima es de {min} noches. Elija otro día de llegada.",
+"{date} is already booked. Choose a green day to arrive.": "El {date} ya está ocupado. Elija un día verde para llegar."
 }
 };
   var d = D[L] || {};

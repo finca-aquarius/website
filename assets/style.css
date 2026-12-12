@@ -1402,3 +1402,6 @@ body.menu-open .book-float{display:none}
 /* language switch: the other languages are real links now */
 .lang-inline a{color:#B9B0A2;text-decoration:none}
 .lang-inline a:hover,.lang-inline a:focus-visible{color:var(--ink)}
+/* summary under the month calendar: notes in calm grey, the button only looks active with a complete stay */
+#flexible .summary .note{font-size:13px;color:var(--muted);margin-top:6px}
+#sum-book[aria-disabled="true"]{opacity:.45;cursor:default}

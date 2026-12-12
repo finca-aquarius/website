@@ -211,46 +211,56 @@
     if ($('ov-note')) $('ov-note').hidden = !ov.failed;
     if (ov.failed && $('sum-e')) $('sum-e').textContent = T('Live availability could not be loaded right now. You can still choose nights: they are checked on the next step.');
   }
+  // fits a departure day to the rules: at least MIN_NIGHTS, and it ends where the next booked night starts
+  function fitStay(free, a, k) {
+    var target = k, note = '';
+    if (Math.round((parse(k) - parse(a)) / 864e5) < MIN_NIGHTS) {
+      target = iso(addDays(parse(a), MIN_NIGHTS));
+      note = T('The minimum stay is {n} nights, so we chose {date} as your departure day.', { n: MIN_NIGHTS, date: nice(parse(target)) });
+    }
+    for (var x = parse(a); x < parse(target); x = addDays(x, 1)) {
+      if (!free(iso(x))) {
+        var n = Math.round((x - parse(a)) / 864e5);
+        if (n >= MIN_NIGHTS) return { z: iso(x), note: T('The night of {date} is already booked, so your stay now ends on {date}.', { date: nice(x) }) };
+        return { err: T('From {date} only {n} night is free, and the minimum stay is {min} nights. Choose another arrival day.', { date: nice(parse(a)), n: n, min: MIN_NIGHTS }) };
+      }
+    }
+    return { z: target, note: note };
+  }
+  function bookedMsg(k) { return T('{date} is already booked. Choose a green day to arrive.', { date: nice(parse(k)) }); }
+
   function pickNight(id, d) {
     var date = new Date(ov.y, ov.m, d), k = iso(date), err = $('sum-e'), s = ov.sel;
-    err.textContent = '';
+    err.textContent = ''; err.className = 'error';
     if (date < today()) return;
     var same = s && s.id === id;
-    // a stay is already chosen: a later day moves the departure, an earlier day moves the arrival
-    if (same && s.z && k !== s.a) {
-      var a2 = k < s.a ? k : s.a, z2 = k < s.a ? s.z : k;
-      var n2 = Math.round((parse(z2) - parse(a2)) / 864e5);
-      if (n2 < MIN_NIGHTS) { err.textContent = T('The minimum stay is {n} nights.', { n: MIN_NIGHTS }); return; }
-      for (var y = parse(a2); y < parse(z2); y = addDays(y, 1)) {
-        if (!nightFree(id, iso(y))) { err.textContent = T('There is a booked night in between, so your stay stays as it was.'); return; }
-      }
-      s.a = a2; s.z = z2;
-      drawOverview(false); summarize(); return;
+    if (same && k === s.a) { ov.sel = null; drawOverview(false); summarize(); return; }
+    if (same && !s.z && k > s.a) {
+      var r = fitStay(function (x) { return nightFree(id, x); }, s.a, k);
+      if (r.err) { ov.sel = null; drawOverview(false); summarize(); err.textContent = r.err; return; }
+      s.z = r.z;
+      drawOverview(false); summarize();
+      if (r.note) { err.className = 'note'; err.textContent = r.note; }
+      return;
     }
-    var choosingDeparture = same && !s.z && k > s.a;
-    if (!choosingDeparture) {
-      if (!nightFree(id, k)) { err.textContent = T('That night is already booked. Choose another arrival day.'); return; }
-      ov.sel = { id: id, a: k, z: null };
-    } else {
-      var nights = Math.round((parse(k) - parse(s.a)) / 864e5);
-      var stretched = false;
-      if (nights < MIN_NIGHTS) { k = iso(addDays(parse(s.a), MIN_NIGHTS)); stretched = true; }
-      for (var x = parse(s.a); x < parse(k); x = addDays(x, 1)) {
-        if (!nightFree(id, iso(x))) { err.textContent = stretched ? T('The minimum stay is {n} nights. Choose another arrival day.', { n: MIN_NIGHTS }) : T('There is a booked night in between. Choose an earlier departure day.'); return; }
-      }
-      s.z = k;
-      if (stretched) { drawOverview(false); summarize(); err.textContent = T('The minimum stay is {n} nights, so we chose {date} as your departure day.', { n: MIN_NIGHTS, date: nice(parse(k)) }); return; }
-    }
+    // a new arrival day (keeps the departure when it still fits)
+    if (!nightFree(id, k)) { err.textContent = bookedMsg(k); return; }
+    var keep = same && s.z && s.z > k && Math.round((parse(s.z) - parse(k)) / 864e5) >= MIN_NIGHTS;
+    if (keep) for (var y = parse(k); y < parse(s.z); y = addDays(y, 1)) if (!nightFree(id, iso(y))) { keep = false; break; }
+    ov.sel = { id: id, a: k, z: keep ? s.z : null };
     drawOverview(false);
     summarize();
   }
   function summarize() {
     var s = ov.sel, link = $('sum-book');
-    if (!s) return;
+    if (!s) {
+      $('sum-t').textContent = T('No dates selected yet'); $('sum-s').textContent = T('Click your arrival day, then your departure day.');
+      link.href = '#flexible'; link.setAttribute('aria-disabled', 'true'); return;
+    }
     var room = D.rooms.filter(function (r) { return r.id === s.id; })[0];
     if (!s.z) {
       $('sum-t').textContent = T('{room}, arrive {date}', { room: room.name, date: nice(parse(s.a)) });
-      $('sum-s').textContent = T('Now click your departure day. The minimum stay is {n} nights.', { n: MIN_NIGHTS });
+      $('sum-s').textContent = T('Now click your departure day. The minimum stay is {n} nights.', { n: MIN_NIGHTS }); $('sum-e').className = $('sum-e').className || 'error';
       link.href = '#flexible'; link.setAttribute('aria-disabled', 'true');
       return;
     }
@@ -383,23 +393,16 @@
   // two clear steps: first the arrival date, then the departure date; click a step box to change it
   function rcPick(k) {
     var e = $('rc-e'); e.textContent = ''; e.className = 'error';
-    // clicking the arrival day again clears the selection
     if (k === rc.a) { rc.a = ''; rc.z = ''; rc.step = 'a'; rcDraw(); return; }
     if (rc.step === 'z' && rc.a && k > rc.a) {
-      var note = '';
-      if (Math.round((parse(k) - parse(rc.a)) / 864e5) < MIN_NIGHTS) {
-        k = iso(addDays(parse(rc.a), MIN_NIGHTS));
-        note = T('The minimum stay is {n} nights, so we chose {date} as your departure day.', { n: MIN_NIGHTS, date: nice(parse(k)) });
-      }
-      for (var x = parse(rc.a); x < parse(k); x = addDays(x, 1)) if (!rcFree(iso(x))) { e.textContent = note ? T('The minimum stay is {n} nights. Choose another arrival day.', { n: MIN_NIGHTS }) : T('There is a booked night in between. Choose an earlier departure day.'); return; }
-      rc.z = k; rc.step = 'done';
+      var r = fitStay(rcFree, rc.a, k);
+      if (r.err) { rc.a = ''; rc.z = ''; rc.step = 'a'; rcDraw(); e.textContent = r.err; return; }
+      rc.z = r.z; rc.step = 'done';
       rcDraw();
-      if (note) { e.className = 'note'; e.textContent = note; }
-      else check(D.rooms[rc.idx].id, rc.a, rc.z).then(function (j) { if (j && !j.available && j.error) e.textContent = T('These dates cannot be booked together. Try other dates.'); }, function () {});
+      if (r.note) { e.className = 'note'; e.textContent = r.note; }
       return;
     }
-    // choosing (or re-choosing) the arrival date
-    if (!rcFree(k)) { e.textContent = T('That night is already booked. Choose another arrival day.'); return; }
+    if (!rcFree(k)) { e.textContent = bookedMsg(k); return; }
     var keep = rc.z && rc.z > k && Math.round((parse(rc.z) - parse(k)) / 864e5) >= MIN_NIGHTS;
     if (keep) for (var y = parse(k); y < parse(rc.z); y = addDays(y, 1)) if (!rcFree(iso(y))) { keep = false; break; }
     rc.a = k; if (!keep) rc.z = '';
