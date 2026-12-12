@@ -1326,3 +1326,22 @@ body.menu-open .book-float{display:none}
 .cell.sel-out{background:linear-gradient(to bottom right,var(--taupe) 50%,#DDFFCD 50%)}
 .cell.sel-out.booked{background:linear-gradient(to bottom right,var(--taupe) 50%,#F07E6F 50%)}
 .legend i.lg-sel{background:var(--taupe)}
+
+/* calendar colours that fit the site: soft sage for free, warm clay for booked */
+:root{--cal-free:#DFE7D3;--cal-booked:#D9A48E;--cal-sel:var(--taupe)}
+.ov-days{gap:2px}
+.cell{height:30px;background:var(--cal-free)}
+.cell.booked{background:var(--cal-booked)}
+.cell.booked.arrive{background:linear-gradient(to bottom right,var(--cal-free) calc(50% - .6px),var(--cal-booked) calc(50% + .6px))}
+.cell.depart{background:linear-gradient(to bottom right,var(--cal-booked) calc(50% - .6px),var(--cal-free) calc(50% + .6px))}
+.cell.past,.cell.unknown{background:#EFECE6}
+.cell.sel{background:var(--cal-sel)}
+.cell.sel.sel-in{background:linear-gradient(to bottom right,var(--cal-free) calc(50% - .6px),var(--cal-sel) calc(50% + .6px))}
+.cell.sel.sel-in.depart{background:linear-gradient(to bottom right,var(--cal-booked) calc(50% - .6px),var(--cal-sel) calc(50% + .6px))}
+.cell.sel-out{background:linear-gradient(to bottom right,var(--cal-sel) calc(50% - .6px),var(--cal-free) calc(50% + .6px))}
+.cell.sel-out.booked{background:linear-gradient(to bottom right,var(--cal-sel) calc(50% - .6px),var(--cal-booked) calc(50% + .6px))}
+.legend i.lg-free{background:var(--cal-free)}
+.legend i.lg-booked{background:var(--cal-booked)}
+.legend i.lg-sel{background:var(--cal-sel)}
+.cell:hover{outline:0;box-shadow:inset 0 0 0 2px rgba(46,44,43,.55)}
+.cell.booked:not(.arrive):hover,.cell.past:hover,#overview[data-view-only] .cell:hover{box-shadow:none}

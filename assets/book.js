@@ -212,7 +212,19 @@
     var date = new Date(ov.y, ov.m, d), k = iso(date), err = $('sum-e'), s = ov.sel;
     err.textContent = '';
     if (date < today()) return;
-    var choosingDeparture = s && s.id === id && !s.z && k > s.a;
+    var same = s && s.id === id;
+    // a stay is already chosen: a later day moves the departure, an earlier day moves the arrival
+    if (same && s.z && k !== s.a) {
+      var a2 = k < s.a ? k : s.a, z2 = k < s.a ? s.z : k;
+      var n2 = Math.round((parse(z2) - parse(a2)) / 864e5);
+      if (n2 < MIN_NIGHTS) { err.textContent = 'The minimum stay is ' + MIN_NIGHTS + ' nights.'; return; }
+      for (var y = parse(a2); y < parse(z2); y = addDays(y, 1)) {
+        if (!nightFree(id, iso(y))) { err.textContent = 'There is a booked night in between, so your stay stays as it was.'; return; }
+      }
+      s.a = a2; s.z = z2;
+      drawOverview(false); summarize(); return;
+    }
+    var choosingDeparture = same && !s.z && k > s.a;
     if (!choosingDeparture) {
       if (!nightFree(id, k)) { err.textContent = 'That night is already booked. Choose another arrival day.'; return; }
       ov.sel = { id: id, a: k, z: null };
