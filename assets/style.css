@@ -5,7 +5,7 @@
   --sans:futura-pt,Futura,Jost,"Century Gothic",sans-serif;
   --display:"Cormorant Garamond",Georgia,serif;
   --script:Allison,"Brush Script MT",cursive;
-  --sage:#8FA897;
+  --accent:#9A8562;
   --head:futura-pt,Futura,Jost,"Century Gothic",sans-serif;
   --btn:futura-pt,Futura,Jost,"Century Gothic",sans-serif;--quote:"Cormorant Garamond",Georgia,serif;
 }
@@ -580,10 +580,16 @@ body{font-weight:400;color:var(--ink)}
 h1,h2{font-family:var(--display);font-weight:500;text-transform:none;letter-spacing:0;line-height:1.02;font-variant-numeric:lining-nums}
 h1{font-size:clamp(44px,6vw,80px)}
 h2{font-size:clamp(40px,4.6vw,62px)}
-.script{display:block;font-family:var(--script);font-weight:400;color:var(--sage);font-size:1.45em;line-height:.62;letter-spacing:0;margin:0 0 .06em .5em;transform:rotate(-5deg);transform-origin:left bottom;pointer-events:none}
+.script{display:block;font-family:var(--script);font-weight:400;color:var(--accent);font-size:1.45em;line-height:.62;letter-spacing:0;margin:0 0 .06em .5em;transform:rotate(-5deg);transform-origin:left bottom;pointer-events:none}
 .pano-box .script,.band .script{margin-left:0}
 h3{font-family:var(--head);text-transform:uppercase;letter-spacing:.16em;font-size:15px;font-weight:400}
 .eyebrow,.hero-eyebrow,.rt-title{font-family:var(--head);letter-spacing:.22em}
 .split h2{margin-bottom:32px}
 .story-txt h2{margin-bottom:24px}
 .story-txt .eyebrow{margin-bottom:34px}
+
+/* hero panel in the same style as the section headings */
+.hero .inner:has(.big){background:var(--bg);max-width:520px}
+.hero h1.hero-title{font-family:var(--display);font-weight:500;color:var(--ink);font-size:clamp(30px,2.9vw,42px);line-height:1.1;text-shadow:none;margin:0}
+.hero h1.hero-title .script{font-size:1.75em;margin:0 0 .12em .3em}
+.hero-eyebrow{color:var(--soft)}
