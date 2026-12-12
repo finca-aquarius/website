@@ -330,7 +330,7 @@ p{margin:0 0 1em}
 .apt-link{margin-top:8px;font-size:14px;text-decoration:underline;text-underline-offset:4px}
 
 /* meals */
-.meals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:48px}
+.meals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:48px}
 @media (max-width:860px){.meals{grid-template-columns:1fr}}
 .meal{background:var(--paper);border:1px solid var(--hair);padding:24px;display:flex;flex-direction:column}
 .meal h3{font-size:24px;margin-bottom:6px}
