@@ -1048,3 +1048,32 @@ main>.hero:first-child{padding-top:0}
 /* home hero title over two lines */
 .hero .hero-center h1.hero-title{max-width:38ch;text-wrap:balance}
 .hero .inner.hero-center{max-width:900px}
+/* reviews header: score back, quietly above the link */
+.g-stack{flex-direction:column;align-items:flex-end;gap:10px}
+.g-rating{display:flex;align-items:center;gap:10px;margin:0;font-size:14px;color:var(--muted)}
+.g-rating .g-num{font-family:var(--display);font-weight:500;font-size:24px;line-height:1;color:var(--ink);font-variant-numeric:lining-nums}
+.g-rating .stars{font-size:14px}
+@media (max-width:640px){.g-stack{align-items:flex-start}}
+
+/* activities page */
+.steps-love{grid-template-columns:1fr}
+.acts-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:32px}
+.acts-head h2{margin:0}
+.acts-head .filters{margin:0}
+.filters button{display:inline-flex;align-items:center;gap:8px;border:0;background:var(--bg);color:var(--ink);font-family:var(--head);font-weight:500;font-size:13px;letter-spacing:.08em;padding:11px 16px}
+.filters button svg{color:var(--accent)}
+.filters button:hover{background:#ECE8E1}
+.filters button.on{background:var(--taupe);color:#fff}
+.filters button.on svg{color:#fff}
+.acts{gap:20px}
+.act{border:0;background:var(--bg)}
+.act .tag{font-family:var(--head);font-weight:500;font-size:11px;letter-spacing:.14em;text-transform:uppercase;padding:6px 10px;background:rgba(255,253,249,.94)}
+.act-body{padding:24px 26px 26px}
+.act-body h3{font-family:var(--display);font-weight:500;font-size:26px;letter-spacing:0;text-transform:none;margin-bottom:4px}
+.act-who{font-size:14px;margin-bottom:12px}
+.act-foot{border-top:0;padding-top:18px;align-items:flex-end}
+.act-price{font-family:var(--display);font-weight:500;font-size:24px;font-variant-numeric:lining-nums;color:var(--ink)}
+.act-price small{font-family:var(--sans);font-weight:400;font-size:13px;color:var(--muted);margin-top:2px}
+.act-foot .act-ask{font-size:19px;white-space:nowrap}
+.also{border:0;background:var(--bg);padding:clamp(28px,3.4vw,44px)}
+.also h3{font-family:var(--display);font-weight:500;font-size:26px;letter-spacing:0;text-transform:none}
