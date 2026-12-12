@@ -1,0 +1,15 @@
+# Old Squarespace pages -> new site (permanent)
+/home              /                 301
+/contact           /                 301
+/services          /activities       301
+/programs          /activities       301
+/share-the-joy     /                 301
+/aftercare         /                 301
+/about             /culture          301
+/about-1           /culture          301
+/about1            /culture          301
+/about-6           /culture          301
+/about6            /culture          301
+/our-story         /culture          301
+/book-now          /book             301
+/booking           /book             301

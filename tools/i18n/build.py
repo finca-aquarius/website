@@ -1,5 +1,7 @@
 # Builds /nl, /de and /es versions of every page from the English pages plus the translation tables.
 import re, json, html, os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import seo
 import pathlib; ROOT=str(pathlib.Path(__file__).resolve().parents[2])+'/'
 PAGES=['index','apartments','kitchen','activities','camping','culture','book']
 LANGS=['nl','de','es','fr']
@@ -14,7 +16,7 @@ def load(*files):
             if len(parts)!=len(LANGS)+1: sys.exit('bad line: '+line[:80])
             d[parts[0]]=dict(zip(LANGS,parts[1:]))
     return d
-HT=load(*[str(pathlib.Path(__file__).parent/f) for f in ('t_html1.txt','t_html2.txt','t_js.txt')])
+HT=load(*[str(pathlib.Path(__file__).parent/f) for f in ('t_html1.txt','t_html2.txt','t_js.txt','t_reviews.txt')])
 JS=load(str(pathlib.Path(__file__).parent/'t_js.txt'))
 missing={}
 def tr(s,lang,page):
@@ -78,6 +80,9 @@ for page in PAGES:
     src=open(ROOT+page+'.html',encoding='utf-8').read()
     # English page: working language switch and i18n script
     en=fix_switch(src,page,'en'); en=add_head(en,page,'en'); en=add_i18n(en,'')
+    en=seo.head(en,page,'en')
+    _m=re.search(r'window\.FINCA = (\{.*?\});</script>',en)
+    en=seo.static_cards(en, json.loads(_m.group(1)) if _m else None, lambda x: x)
     open(ROOT+page+'.html','w',encoding='utf-8').write(en)
     for lang in LANGS:
         h=en
@@ -98,6 +103,9 @@ for page in PAGES:
         h=re.sub(r'url\((["\']?)assets/',r'url(\1../assets/',h)
         h=re.sub(r'srcset="([^"]*)"',lambda m:'srcset="'+re.sub(r'(^|,\s*)assets/',r'\1../assets/',m.group(1))+'"',h)
         h=fix_switch(h,page,lang); h=add_head(h,page,lang)
+        h=seo.head(h,page,lang)
+        _m=re.search(r'window\.FINCA = (\{.*?\});</script>',h)
+        h=seo.static_cards(h, json.loads(_m.group(1)) if _m else None, lambda x, _l=lang: HT.get(x,{}).get(_l,x))
         os.makedirs(ROOT+lang,exist_ok=True)
         open(f'{ROOT}{lang}/{page}.html','w',encoding='utf-8').write(h)
 
@@ -118,3 +126,7 @@ open(ROOT+'assets/i18n.js','w',encoding='utf-8').write(
 rev=set()
 for k,pg in sorted(missing.items()):
     print(sorted(pg), k[:110])
+
+open(ROOT+'sitemap.xml','w',encoding='utf-8').write(seo.sitemap(PAGES))
+open(ROOT+'robots.txt','w',encoding='utf-8').write(seo.ROBOTS)
+open(ROOT+'llms.txt','w',encoding='utf-8').write(seo.LLMS)
