@@ -3,8 +3,8 @@
   --line:#2E2C2B;--hair:#DAD5CC;--taupe:#746545;--logo:#6B5B4B;
   --free:#DCE8D2;--free-line:#A9C196;
   --sans:Lato,"Helvetica Neue",Arial,sans-serif;
-  --head:"Cormorant Garamond",Georgia,serif;
-  --btn:Lato,"Helvetica Neue",Arial,sans-serif;--quote:"Cormorant Garamond",Georgia,serif;
+  --head:futura-pt,Futura,Jost,"Century Gothic",sans-serif;
+  --btn:futura-pt,Futura,Jost,"Century Gothic",sans-serif;--quote:"Cormorant Garamond",Georgia,serif;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -556,20 +556,16 @@ p{margin:0 0 1em}
 /* score band under the hero: no bottom border */
 .ratings{border-bottom:0}
 
-/* typography: Cormorant Garamond for headings and titles (as in the hero), Lato for text, menu and buttons */
+/* typography: Futura (Jost as free web version) for headings, menu and buttons; Lato for text; Cormorant only for the hero line */
 body{font-weight:400}
-h1,h2,h3,.logo span,.t-txt b,.apt-body b,.glance-cards b,.amen b,.deals b,.story-points b,.facts-strip b,.meal-price,.g-score,.pf-score{font-family:var(--head);font-weight:500}
-h1,h2,h3{letter-spacing:.03em}
-h3{font-size:20px}
-.logo span{letter-spacing:.06em}
-.t-txt b,.apt-body b{font-size:22px}
-.glance-cards b{font-size:19px}
-.amen b,.deals b,.story-points b{font-size:16px}
-.nav a,.btn,.acc summary,.steps b,.perk-banner b,.pf-name{font-family:var(--sans)}
-.btn{font-weight:700;font-size:12px;letter-spacing:.12em}
-.faq-acc summary{font-family:var(--sans)}
-
-/* home tiles: text area in the page grey */
-.tile{background:var(--bg)}
-.tile{border:0}
-h1,h2,h3,.logo span,.t-txt b,.apt-body b,.glance-cards b,.amen b,.deals b,.story-points b,.facts-strip b,.meal-price,.g-score,.pf-score{font-variant-numeric:lining-nums}
+h1,h2,h3,.logo span,.t-txt b,.apt-body b,.glance-cards b,.amen b,.deals b,.story-points b,.facts-strip b,.meal-price,.g-score,.pf-score,.pf-name,.nav a,.btn,.steps b,.perk-banner b,.eyebrow,.rt-title{font-family:var(--head);font-weight:400}
+h1,h2,h3{letter-spacing:.08em}
+h3{font-size:17px}
+.logo span{letter-spacing:.1em;font-weight:400}
+.t-txt b,.apt-body b{font-size:17px;letter-spacing:.08em}
+.glance-cards b{font-size:15px;letter-spacing:.08em}
+.amen b,.deals b,.story-points b,.facts-strip b{font-size:14px;letter-spacing:.08em}
+.nav a{letter-spacing:.1em;font-size:13px}
+.btn{font-weight:500;font-size:12px;letter-spacing:.14em}
+.acc summary,.faq-acc summary{font-family:var(--sans)}
+.tile{background:var(--bg);border:0}
