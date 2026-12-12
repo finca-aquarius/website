@@ -56,3 +56,19 @@ document.querySelectorAll('.filters button').forEach(function (b) {
   });
 });
 
+
+// photo sliders (apartments gallery)
+(function () {
+  document.querySelectorAll('.gal-sec').forEach(function (sec) {
+    var tr = sec.querySelector('.ps-track'), btns = sec.querySelectorAll('.ps-nav button');
+    if (!tr) return;
+    var step = function () { var i = tr.querySelector('img'); return i ? (i.getBoundingClientRect().width + 16) * Math.max(1, Math.floor(tr.clientWidth / (i.getBoundingClientRect().width + 16))) : tr.clientWidth; };
+    btns.forEach(function (b) { b.addEventListener('click', function () { tr.scrollBy({ left: +b.dataset.dir * step(), behavior: 'smooth' }); }); });
+    tr.addEventListener('keydown', function (ev) {
+      if (ev.key === 'ArrowRight') { ev.preventDefault(); tr.scrollBy({ left: step(), behavior: 'smooth' }); }
+      if (ev.key === 'ArrowLeft') { ev.preventDefault(); tr.scrollBy({ left: -step(), behavior: 'smooth' }); }
+    });
+    var edge = function () { btns.forEach(function (b) { b.disabled = +b.dataset.dir < 0 ? tr.scrollLeft < 10 : tr.scrollLeft + tr.clientWidth > tr.scrollWidth - 10; }); };
+    tr.addEventListener('scroll', edge); window.addEventListener('resize', edge); edge();
+  });
+})();

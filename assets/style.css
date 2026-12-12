@@ -947,3 +947,17 @@ main>.hero:first-child{padding-top:0}
 .sec-white .apt{background:var(--bg)}
 .deals div{background:var(--paper)}
 .sec-white:has(+.sec-white){padding-bottom:24px}
+/* apartments: tighter rhythm between intro and apartments */
+.hero.short+.section{padding-bottom:clamp(48px,6vw,80px)}
+.hero.short+.section+.sec-white{padding-top:clamp(48px,6vw,80px)}
+/* photo slider */
+.gal-sec{padding-top:8px}
+.ps-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+.ps-head .eyebrow{margin:0}
+.ps-track{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;outline:0}
+.ps-track::-webkit-scrollbar{display:none}
+.ps-track img{flex:0 0 calc((100% - 48px)/4);min-width:220px;aspect-ratio:4/5;object-fit:cover;scroll-snap-align:start}
+.gal-sec .rev-nav button{background:var(--bg);box-shadow:none;border-radius:0;color:var(--taupe)}
+.gal-sec .rev-nav button:hover{background:var(--taupe);color:#fff}
+.gal-sec .rev-nav button:disabled,.gal-sec .rev-nav button:disabled:hover{background:transparent;box-shadow:inset 0 0 0 1px rgba(116,101,69,.12);color:rgba(116,101,69,.3)}
+@media (max-width:640px){.ps-track img{flex-basis:78%}.ps-nav{display:flex}}
