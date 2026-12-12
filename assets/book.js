@@ -75,6 +75,8 @@
 
   /* ---------- cards (know your dates) ---------- */
   var state = { results: {} };
+  var multi = { picked: [] };
+  function roomsWanted() { return $('rooms') ? +$('rooms').value : 1; }
   function renderCards() {
     var browse = !$('checkin');
     var ci = browse ? '' : $('checkin').value, co = browse ? '' : $('checkout').value, g = browse ? 2 : +$('guests').value;
@@ -94,7 +96,11 @@
       else if (res && res.available) {
         badge = '<span class="badge ok"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>' + T('Available for your dates') + '</span>';
         cta = '<a class="btn taupe" href="' + (res.booking_url ? withLang(res.booking_url) : bookUrl(room.id, ci, co)) + '">' + T('Book now') + '</a>';
-        var p = perNight(parse(ci), nights, g);
+        if (roomsWanted() > 1) {
+          var on = multi.picked.indexOf(room.id) > -1;
+          cta = '<button class="btn ' + (on ? 'taupe' : 'btn-soft') + ' pick-btn" type="button" aria-pressed="' + on + '">' + (on ? '&#10003; ' + T('Selected') : T('Select this apartment')) + '</button>';
+        }
+        var p = perNight(parse(ci), nights, Math.ceil(g / roomsWanted()));
         price = '<span class="from">$ ' + p.avg + ' <small class="from-pre">' + T('a night') + '</small></span><small>' + T('{n} nights, about $ {t} in total', { n: nights, t: p.total.toLocaleString('en-US') }) + (p.note ? ', ' + p.note : '') + '</small>';
       } else if (res && res.error) {
         badge = '<span class="badge no"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg>' + (res.error.code === 'UNAVAILABLE' ? T('Not available on these dates') : T('Not possible:') + ' ' + res.error.message) + '</span>';
@@ -122,8 +128,57 @@
       el.querySelector('.photo').addEventListener('click', function () { openGallery(idx, 0); });
       el.querySelector('.more-btn').addEventListener('click', function () { openDetail(idx); });
       var rco = el.querySelector('.rc-open'); if (rco) rco.addEventListener('click', function () { openRoomCal(idx, ci); });
+      var pk = el.querySelector('.pick-btn'); if (pk) pk.addEventListener('click', function () { togglePick(room.id); });
       $('cards').appendChild(el);
     });
+  }
+
+  function togglePick(id) {
+    var i = multi.picked.indexOf(id), want = roomsWanted();
+    if (i > -1) multi.picked.splice(i, 1);
+    else { if (multi.picked.length >= want) multi.picked.shift(); multi.picked.push(id); }
+    renderCards(); drawMultiBar();
+  }
+  function drawMultiBar() {
+    var bar = $('multi-bar'); if (!bar) return;
+    var want = roomsWanted();
+    if (want < 2) { bar.hidden = true; return; }
+    var free = D.rooms.filter(function (r) { var x = state.results[r.id]; return x && x.available; });
+    multi.picked = multi.picked.filter(function (id) { return free.some(function (r) { return r.id === id; }); });
+    bar.hidden = false;
+    var names = multi.picked.map(function (id) { return D.rooms.filter(function (r) { return r.id === id; })[0].name; });
+    $('multi-t').textContent = T('{n} of {want} apartments selected', { n: multi.picked.length, want: want }) + (names.length ? ': ' + names.join(' + ') : '');
+    $('multi-s').textContent = free.length < want ? T('Only {n} apartments are free on these dates. Choose other dates or fewer apartments.', { n: free.length }) : multi.picked.length < want ? T('Click Select this apartment on the cards below.') : T('Ready. You book each apartment in its own short form.');
+    var ok = multi.picked.length === want;
+    $('multi-book').setAttribute('aria-disabled', ok ? 'false' : 'true');
+    $('multi-book').textContent = T('Book {n} apartments', { n: want });
+  }
+  function openMultiBook() {
+    var want = roomsWanted();
+    if (multi.picked.length !== want) return;
+    var ci = $('checkin').value, co = $('checkout').value, g = +$('guests').value;
+    var m = $('multibook');
+    if (!m) {
+      m = document.createElement('div'); m.className = 'modal'; m.id = 'multibook'; m.hidden = true;
+      m.innerHTML = '<div class="sheet mb-sheet" role="dialog" aria-modal="true" aria-labelledby="mb-title"><div class="rc-top"><div><h3 id="mb-title"></h3><p class="muted" id="mb-sub"></p></div><button class="close" type="button" data-close aria-label="' + T('Close') + '">&times;</button></div><ol class="mb-steps" id="mb-steps"></ol><div class="mb-alt" id="mb-alt"></div></div>';
+      document.body.appendChild(m);
+      m.addEventListener('click', function (ev) {
+        if (ev.target === m || ev.target.closest('[data-close]')) { hide(m); return; }
+        var a = ev.target.closest('.mb-go'); if (a) a.closest('li').classList.add('done');
+      });
+      m.addEventListener('keydown', function (ev) { if (ev.key === 'Escape') hide(m); });
+    }
+    var names = [];
+    $('mb-title').textContent = T('Book {n} apartments', { n: want });
+    $('mb-sub').textContent = T('Arrive {a}, leave {b}', { a: nice(parse(ci)), b: nice(parse(co)) }) + ' · ' + T('{n} guests', { n: g }) + '. ' + T('Our booking system takes one apartment per form, so you fill in a short form for each apartment. Each one opens in a new tab.');
+    $('mb-steps').innerHTML = multi.picked.map(function (id, i) {
+      var r = D.rooms.filter(function (x) { return x.id === id; })[0]; names.push(r.name);
+      return '<li><span class="mb-num">' + (i + 1) + '</span><div class="mb-txt"><b>' + r.name + '</b><span>' + r.view + '</span></div>' +
+        '<a class="btn taupe mb-go" target="_blank" rel="noopener" href="' + bookUrl(id, ci, co) + '">' + T('Book {room}', { room: r.name }) + '</a><span class="mb-done">&#10003; ' + T('Opened') + '</span></li>';
+    }).join('');
+    var msg = T('Hi Jan, I would like to book {rooms} from {a} to {b} for {n} guests.', { rooms: names.join(' + '), a: nice(parse(ci)), b: nice(parse(co)), n: g });
+    $('mb-alt').innerHTML = T('Prefer one message?') + ' <a class="link" target="_blank" rel="noopener" href="https://wa.me/50685833526?text=' + encodeURIComponent(msg) + '">' + T('Send Jan your request on WhatsApp') + '</a>';
+    show(m);
   }
 
   function search(ev) {
@@ -142,7 +197,7 @@
       st.textContent = off ? T('Live availability could not be loaded. You can still continue: availability is checked on the next step.')
         : free ? T('{free} of {all} apartments are free from {a} to {b}.', { free: free, all: D.rooms.length, a: nice(parse(ci)), b: nice(parse(co)) })
         : T('No apartment is free on these dates. Try the calendar below to find other dates.');
-      renderCards();
+      renderCards(); drawMultiBar();
     });
   }
 
@@ -437,7 +492,22 @@
       var a = $('checkin').value;
       if (a) { $('checkout').min = iso(addDays(parse(a), 1)); if (!$('checkout').value || $('checkout').value <= a) $('checkout').value = iso(addDays(parse(a), 3)); }
     });
-    ['checkin', 'checkout', 'guests'].forEach(function (k) { $(k).addEventListener('change', function () { search(); }); });
+    ['checkin', 'checkout'].forEach(function (k) { $(k).addEventListener('change', function () { search(); }); });
+    // guests and apartments keep each other sensible: at most 3 guests per apartment
+    $('guests').addEventListener('change', function () {
+      var need = Math.ceil(+$('guests').value / 3);
+      if ($('rooms') && +$('rooms').value < need) $('rooms').value = String(Math.min(3, need));
+      multi.picked = []; renderCards(); drawMultiBar();
+    });
+    if ($('rooms')) $('rooms').addEventListener('change', function () {
+      var max = +$('rooms').value * 3;
+      if (+$('guests').value > max) $('guests').value = String(max);
+      multi.picked = []; renderCards(); drawMultiBar();
+    });
+    if ($('multi-book')) $('multi-book').addEventListener('click', function () {
+      if (multi.picked.length !== roomsWanted()) { $('multi-s').textContent = T('Click Select this apartment on the cards below.'); return; }
+      openMultiBook();
+    });
     renderCards();
     search();
   }

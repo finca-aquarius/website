@@ -97,7 +97,21 @@
 "First choose your arrival date.": "Kies eerst je aankomstdatum.",
 "The night of {date} is already booked, so your stay now ends on {date}.": "De nacht van {date} is al bezet, dus je verblijf eindigt nu op {date}.",
 "From {date} only {n} night is free, and the minimum stay is {min} nights. Choose another arrival day.": "Vanaf {date} is maar {n} nacht vrij, en je verblijft minimaal {min} nachten. Kies een andere aankomstdag.",
-"{date} is already booked. Choose a green day to arrive.": "{date} is al bezet. Kies een groene dag om aan te komen."
+"{date} is already booked. Choose a green day to arrive.": "{date} is al bezet. Kies een groene dag om aan te komen.",
+"Selected": "Gekozen",
+"Select this apartment": "Kies dit appartement",
+"{n} of {want} apartments selected": "{n} van {want} appartementen gekozen",
+"Only {n} apartments are free on these dates. Choose other dates or fewer apartments.": "Op deze data zijn maar {n} appartementen vrij. Kies andere data of minder appartementen.",
+"Click Select this apartment on the cards below.": "Klik op Kies dit appartement bij de kaartjes hieronder.",
+"Ready. You book each apartment in its own short form.": "Klaar. Je boekt elk appartement met een eigen kort formulier.",
+"Book {n} apartments": "Boek {n} appartementen",
+"{n} guests": "{n} gasten",
+"Our booking system takes one apartment per form, so you fill in a short form for each apartment. Each one opens in a new tab.": "Ons boekingssysteem werkt met één appartement per formulier, dus je vult voor elk appartement een kort formulier in. Elk formulier opent in een nieuw tabblad.",
+"Book {room}": "Boek {room}",
+"Opened": "Geopend",
+"Hi Jan, I would like to book {rooms} from {a} to {b} for {n} guests.": "Hoi Jan, ik wil graag {rooms} boeken van {a} tot {b} voor {n} gasten.",
+"Prefer one message?": "Liever één bericht?",
+"Send Jan your request on WhatsApp": "Stuur Jan je aanvraag via WhatsApp"
 },
 "de": {
 "1 bedroom · 2 guests + extra bed": "1 Schlafzimmer · 2 Gäste + Zustellbett",
@@ -194,7 +208,21 @@
 "First choose your arrival date.": "Wählen Sie zuerst Ihr Anreisedatum.",
 "The night of {date} is already booked, so your stay now ends on {date}.": "Die Nacht vom {date} ist schon belegt, daher endet Ihr Aufenthalt jetzt am {date}.",
 "From {date} only {n} night is free, and the minimum stay is {min} nights. Choose another arrival day.": "Ab dem {date} ist nur {n} Nacht frei, der Mindestaufenthalt beträgt {min} Nächte. Wählen Sie einen anderen Anreisetag.",
-"{date} is already booked. Choose a green day to arrive.": "Der {date} ist schon belegt. Wählen Sie einen grünen Tag für die Anreise."
+"{date} is already booked. Choose a green day to arrive.": "Der {date} ist schon belegt. Wählen Sie einen grünen Tag für die Anreise.",
+"Selected": "Ausgewählt",
+"Select this apartment": "Dieses Apartment wählen",
+"{n} of {want} apartments selected": "{n} von {want} Apartments gewählt",
+"Only {n} apartments are free on these dates. Choose other dates or fewer apartments.": "An diesen Daten sind nur {n} Apartments frei. Wählen Sie andere Daten oder weniger Apartments.",
+"Click Select this apartment on the cards below.": "Klicken Sie unten bei den Karten auf Dieses Apartment wählen.",
+"Ready. You book each apartment in its own short form.": "Fertig. Sie buchen jedes Apartment mit einem eigenen kurzen Formular.",
+"Book {n} apartments": "{n} Apartments buchen",
+"{n} guests": "{n} Gäste",
+"Our booking system takes one apartment per form, so you fill in a short form for each apartment. Each one opens in a new tab.": "Unser Buchungssystem nimmt ein Apartment pro Formular, Sie füllen also für jedes Apartment ein kurzes Formular aus. Jedes öffnet sich in einem neuen Tab.",
+"Book {room}": "{room} buchen",
+"Opened": "Geöffnet",
+"Hi Jan, I would like to book {rooms} from {a} to {b} for {n} guests.": "Hallo Jan, ich möchte gern {rooms} vom {a} bis {b} für {n} Gäste buchen.",
+"Prefer one message?": "Lieber eine Nachricht?",
+"Send Jan your request on WhatsApp": "Senden Sie Jan Ihre Anfrage per WhatsApp"
 },
 "es": {
 "1 bedroom · 2 guests + extra bed": "1 dormitorio · 2 huéspedes + cama extra",
@@ -291,7 +319,21 @@
 "First choose your arrival date.": "Primero elija su fecha de llegada.",
 "The night of {date} is already booked, so your stay now ends on {date}.": "La noche del {date} ya está ocupada, así que su estadía termina el {date}.",
 "From {date} only {n} night is free, and the minimum stay is {min} nights. Choose another arrival day.": "Desde el {date} solo hay {n} noche libre, y la estadía mínima es de {min} noches. Elija otro día de llegada.",
-"{date} is already booked. Choose a green day to arrive.": "El {date} ya está ocupado. Elija un día verde para llegar."
+"{date} is already booked. Choose a green day to arrive.": "El {date} ya está ocupado. Elija un día verde para llegar.",
+"Selected": "Elegido",
+"Select this apartment": "Elegir este apartamento",
+"{n} of {want} apartments selected": "{n} de {want} apartamentos elegidos",
+"Only {n} apartments are free on these dates. Choose other dates or fewer apartments.": "Solo hay {n} apartamentos libres en estas fechas. Elija otras fechas o menos apartamentos.",
+"Click Select this apartment on the cards below.": "Haga clic en Elegir este apartamento en las tarjetas de abajo.",
+"Ready. You book each apartment in its own short form.": "Listo. Reserva cada apartamento con su propio formulario corto.",
+"Book {n} apartments": "Reservar {n} apartamentos",
+"{n} guests": "{n} huéspedes",
+"Our booking system takes one apartment per form, so you fill in a short form for each apartment. Each one opens in a new tab.": "Nuestro sistema de reservas acepta un apartamento por formulario, así que llena un formulario corto por cada apartamento. Cada uno se abre en una pestaña nueva.",
+"Book {room}": "Reservar {room}",
+"Opened": "Abierto",
+"Hi Jan, I would like to book {rooms} from {a} to {b} for {n} guests.": "Hola Jan, me gustaría reservar {rooms} del {a} al {b} para {n} huéspedes.",
+"Prefer one message?": "¿Prefiere un solo mensaje?",
+"Send Jan your request on WhatsApp": "Envíele su solicitud a Jan por WhatsApp"
 }
 };
   var d = D[L] || {};

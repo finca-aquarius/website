@@ -19,6 +19,8 @@
 
 
 
+
+
 <link rel="alternate" hreflang="en" href="../book.html"><link rel="alternate" hreflang="nl" href="../nl/book.html"><link rel="alternate" hreflang="de" href="../de/book.html"><link rel="alternate" hreflang="es" href="../es/book.html">
 </head>
 <body>
@@ -45,10 +47,12 @@
 <div class="dp-field"><span class="dp-label" id="ci-label">Inchecken</span><button type="button" class="dp-btn" data-for="checkin" aria-labelledby="ci-label ci-txt" aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span id="ci-txt">Kies een datum</span></button><input type="hidden" id="checkin"></div>
 <div class="dp-field"><span class="dp-label" id="co-label">Uitchecken</span><button type="button" class="dp-btn" data-for="checkout" aria-labelledby="co-label co-txt" aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span id="co-txt">Kies een datum</span></button><input type="hidden" id="checkout"></div>
 <div class="dp-pop" id="dp-pop" role="dialog" aria-label="Kies je data" hidden></div>
-<label>Gasten<select id="guests"><option value="1">1 gast</option><option value="2" selected>2 gasten</option><option value="3">3 gasten (extra bed)</option></select></label>
+<label>Gasten<select id="guests"><option value="1">1 gast</option><option value="2" selected>2 gasten</option><option value="3">3 gasten</option><option value="4">4 gasten</option><option value="5">5 gasten</option><option value="6">6 gasten</option><option value="7">7 gasten</option><option value="8">8 gasten</option><option value="9">9 gasten</option></select></label>
+<label>Appartementen<select id="rooms"><option value="1" selected>1 appartement</option><option value="2">2 appartementen</option><option value="3">3 appartementen</option></select></label>
 <button class="btn taupe" type="submit">Bekijk beschikbaarheid</button>
 </form>
 <p class="status" id="search-status" role="status"></p>
+<div class="multi-bar" id="multi-bar" hidden><div><div class="t" id="multi-t"></div><div class="s" id="multi-s"></div></div><button class="btn taupe" type="button" id="multi-book" aria-disabled="true">Boek deze appartementen</button></div>
 <div class="cards" id="cards"></div>
 </div></section>
 

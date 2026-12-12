@@ -213,3 +213,14 @@ Drinks not included, order by 10 AM || Drankjes niet inbegrepen, bestel vóór 1
 Massages and tours || Massages en tours || Massagen und Touren || Masajes y tours
 See all activities || Bekijk alle activiteiten || Alle Aktivitäten ansehen || Ver todas las actividades
 Website for Finca Aquarius, an eco-retreat with three apartments and a campsite near Monteverde in Costa Rica. || Website van Finca Aquarius, een eco-retreat met drie appartementen en een camping bij Monteverde in Costa Rica. || Website der Finca Aquarius, ein Öko-Retreat mit drei Apartments und einem Campingplatz bei Monteverde in Costa Rica. || Sitio web de Finca Aquarius, un eco-retiro con tres apartamentos y un camping cerca de Monteverde en Costa Rica.
+3 guests || 3 gasten || 3 Gäste || 3 huéspedes
+4 guests || 4 gasten || 4 Gäste || 4 huéspedes
+5 guests || 5 gasten || 5 Gäste || 5 huéspedes
+6 guests || 6 gasten || 6 Gäste || 6 huéspedes
+7 guests || 7 gasten || 7 Gäste || 7 huéspedes
+8 guests || 8 gasten || 8 Gäste || 8 huéspedes
+9 guests || 9 gasten || 9 Gäste || 9 huéspedes
+1 apartment || 1 appartement || 1 Apartment || 1 apartamento
+2 apartments || 2 appartementen || 2 Apartments || 2 apartamentos
+3 apartments || 3 appartementen || 3 Apartments || 3 apartamentos
+Book these apartments || Boek deze appartementen || Diese Apartments buchen || Reservar estos apartamentos
