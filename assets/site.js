@@ -33,7 +33,7 @@
     var navBtns = document.querySelectorAll('.slider-nav button');
     var edge = function () {
       navBtns.forEach(function (b) {
-        b.disabled = +b.dataset.dir < 0 ? rs.scrollLeft < 4 : rs.scrollLeft + rs.clientWidth > rs.scrollWidth - 4;
+        b.disabled = +b.dataset.dir < 0 ? rs.scrollLeft < 10 : rs.scrollLeft + rs.clientWidth > rs.scrollWidth - 10;
       });
     };
     rs.addEventListener('scroll', edge); window.addEventListener('resize', edge); edge();
