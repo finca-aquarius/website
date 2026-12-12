@@ -108,7 +108,7 @@
   }
 
   /* ---------- month overview ---------- */
-  var ov = { y: 0, m: 0, nights: {}, sel: null };
+  var ov = { y: 0, m: 0, nights: {}, sel: null, ro: false };
   function loadMonth() {
     var dim = new Date(ov.y, ov.m + 1, 0).getDate();
     $('month-label').textContent = MONTHS[ov.m] + ' ' + ov.y;
@@ -157,12 +157,12 @@
         else if (!ov.nights[room.id][d]) { cls += ' booked'; label += ', booked'; }
         else label += ', free';
         if (ov.sel && ov.sel.id === room.id && d >= ov.sel.a && d <= (ov.sel.z || ov.sel.a)) cls += ' sel';
-        h += '<button type="button" class="' + cls + '" data-id="' + room.id + '" data-d="' + d + '" aria-label="' + label + '"></button>';
+        h += ov.ro ? '<span class="' + cls + '" role="img" aria-label="' + label + '"></span>' : '<button type="button" class="' + cls + '" data-id="' + room.id + '" data-d="' + d + '" aria-label="' + label + '"></button>';
       }
       h += '</div></div>';
     });
     $('overview').innerHTML = h;
-    if (ov.failed) $('sum-e').textContent = 'Live availability could not be loaded right now. You can still choose nights: they are checked on the next step.';
+    if (ov.failed && $('sum-e')) $('sum-e').textContent = 'Live availability could not be loaded right now. You can still choose nights: they are checked on the next step.';
   }
   function pickNight(id, d) {
     var date = new Date(ov.y, ov.m, d), err = $('sum-e');
@@ -240,13 +240,16 @@
     });
   });
   if ($('overview')) {
-    $('overview').addEventListener('click', function (ev) { var b = ev.target.closest('.cell'); if (b) pickNight(+b.dataset.id, +b.dataset.d); });
-    $('sum-book').addEventListener('click', function (ev) { if (!ov.sel) { ev.preventDefault(); $('sum-e').textContent = 'Choose your nights in the calendar first.'; } });
+    ov.ro = $('overview').hasAttribute('data-view-only');
+    if (!ov.ro) {
+      $('overview').addEventListener('click', function (ev) { var b = ev.target.closest('.cell'); if (b) pickNight(+b.dataset.id, +b.dataset.d); });
+      $('sum-book').addEventListener('click', function (ev) { if (!ov.sel) { ev.preventDefault(); $('sum-e').textContent = 'Choose your nights in the calendar first.'; } });
+    }
     $('prev').addEventListener('click', function () {
       if (ov.y === t.getFullYear() && ov.m === t.getMonth()) return;
-      ov.m--; if (ov.m < 0) { ov.m = 11; ov.y--; } ov.sel = null; $('sum-e').textContent = ''; loadMonth();
+      ov.m--; if (ov.m < 0) { ov.m = 11; ov.y--; } ov.sel = null; if ($('sum-e')) $('sum-e').textContent = ''; loadMonth();
     });
-    $('next').addEventListener('click', function () { ov.m++; if (ov.m > 11) { ov.m = 0; ov.y++; } ov.sel = null; $('sum-e').textContent = ''; loadMonth(); });
+    $('next').addEventListener('click', function () { ov.m++; if (ov.m > 11) { ov.m = 0; ov.y++; } ov.sel = null; if ($('sum-e')) $('sum-e').textContent = ''; loadMonth(); });
     ov.y = t.getFullYear(); ov.m = t.getMonth();
     loadMonth();
   }

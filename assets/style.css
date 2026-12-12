@@ -1014,3 +1014,7 @@ main>.hero:first-child{padding-top:0}
 .price-notes svg{color:var(--accent);flex:none}
 .rev-band.rev-grey{background:var(--bg)}
 .rev-band.rev-grey .gcard,.rev-band.rev-grey .gcards .gcard{background:var(--paper)}
+.avail-cta{margin:28px 0 0}
+#overview[data-view-only] .cell{cursor:default}
+#overview[data-view-only] .cell:hover{outline:0}
+.avail-sec .overview{border:0}
