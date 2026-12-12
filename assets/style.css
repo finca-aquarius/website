@@ -942,3 +942,8 @@ main>.hero:first-child{padding-top:0}
 .rev-band .rev-nav button{background:var(--bg);box-shadow:none}
 .rev-band .rev-nav button:hover{background:var(--taupe);color:#fff}
 .rev-band .rev-nav button:disabled,.rev-band .rev-nav button:disabled:hover{background:transparent;box-shadow:inset 0 0 0 1px rgba(116,101,69,.12);color:rgba(116,101,69,.3)}
+/* white bands where a section needs to stand apart from the soft grey */
+.sec-white{background:var(--paper)}
+.sec-white .apt{background:var(--bg)}
+.deals div{background:var(--paper)}
+.sec-white:has(+.sec-white){padding-bottom:24px}
