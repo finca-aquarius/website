@@ -855,3 +855,8 @@ main>.hero:first-child{padding-top:0}
 .glance-cards li{justify-content:flex-start;min-height:0;padding:30px 26px 32px}
 .glance-cards .gl-icon{margin-bottom:22px}
 .love b{font-variant-numeric:lining-nums}
+/* welcome: glance as an icon list (no cards) */
+.glance-love{gap:30px 32px;margin:0}
+.glance .eyebrow{margin-bottom:26px}
+.split:has(.glance){align-items:center}
+.story-txt>p+.link{margin-top:14px}
