@@ -1345,3 +1345,5 @@ body.menu-open .book-float{display:none}
 .legend i.lg-sel{background:var(--cal-sel)}
 .cell:hover{outline:0;box-shadow:inset 0 0 0 2px rgba(46,44,43,.55)}
 .cell.booked:not(.arrive):hover,.cell.past:hover,#overview[data-view-only] .cell:hover{box-shadow:none}
+.card .foot .from .from-pre{display:inline;margin:0 0 0 4px;font-size:14px}
+.card .foot .from .from-pre.from-first{margin:0 4px 0 0}

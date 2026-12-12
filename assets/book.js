@@ -85,7 +85,7 @@
       var price = '<small class="price-note">Price on the next step</small>';
       if (browse) {
         cta = '<a class="btn taupe" href="book.html?room=' + room.id + '#dates">Check availability</a>';
-        price = '<span class="from"><small class="from-pre">From</small> $ ' + lowest() + '</span><small>a night for 2 guests</small>';
+        price = '<span class="from"><small class="from-pre from-first">From</small> $ ' + lowest() + ' <small class="from-pre">a night</small></span><small>for 2 guests</small>';
       }
       if (browse) badge = '';
       else if (res === 'loading') badge = '<span class="badge">Checking…</span>';
@@ -93,7 +93,7 @@
         badge = '<span class="badge ok">Available for your dates</span>';
         cta = '<a class="btn taupe" href="' + (res.booking_url ? withLang(res.booking_url) : bookUrl(room.id, ci, co)) + '">Book now</a>';
         var p = perNight(parse(ci), nights, g);
-        price = '<span class="from">$ ' + p.avg + ' <small class="from-pre">a night on average</small></span><small>' + nights + ' nights, about $ ' + p.total.toLocaleString('en-US') + ' in total' + (p.note ? ', ' + p.note : '') + '</small>';
+        price = '<span class="from">$ ' + p.avg + ' <small class="from-pre">a night</small></span><small>' + nights + ' nights, about $ ' + p.total.toLocaleString('en-US') + ' in total' + (p.note ? ', ' + p.note : '') + '</small>';
       } else if (res && res.error) {
         badge = '<span class="badge no">' + (res.error.code === 'UNAVAILABLE' ? 'Not available on these dates' : 'Not possible: ' + res.error.message) + '</span>';
         cta = '<a class="btn btn-soft" href="#flexible">See other dates</a>';
@@ -252,7 +252,7 @@
     var n = Math.round((parse(s.z) - parse(s.a)) / 864e5);
     $('sum-t').textContent = room.name + ', ' + n + ' nights';
     var p = perNight(parse(s.a), n, 2);
-    $('sum-s').textContent = 'Arrive ' + nice(parse(s.a)) + ', leave ' + nice(parse(s.z)) + '. About $ ' + p.avg + ' a night on average for 2 guests' + (p.note ? ', ' + p.note : '') + '. Exact price on the next step.';
+    $('sum-s').textContent = 'Arrive ' + nice(parse(s.a)) + ', leave ' + nice(parse(s.z)) + '. About $ ' + p.avg + ' a night for 2 guests' + (p.note ? ', ' + p.note : '') + '. Exact price on the next step.';
     link.href = bookUrl(room.id, s.a, s.z);
     link.removeAttribute('aria-disabled');
     check(room.id, s.a, s.z).then(function (j) {
