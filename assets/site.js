@@ -42,7 +42,7 @@
     var t = c.querySelector('.gc-text'), m = c.querySelector('.gc-more');
     if (t && m && t.scrollHeight > t.clientHeight + 4) {
       m.hidden = false;
-      m.addEventListener('click', function () { var o = c.classList.toggle('open'); m.setAttribute('aria-expanded', o); m.setAttribute('aria-label', o ? 'Show less' : 'Read more'); });
+      m.addEventListener('click', function () { var o = c.classList.toggle('open'); m.setAttribute('aria-expanded', o); m.setAttribute('aria-label', o ? (window.T ? T('Show less') : 'Show less') : (window.T ? T('Read more') : 'Read more')); });
     }
   });
 })();

@@ -5,14 +5,19 @@
   var pop = document.getElementById('dp-pop');
   if (!pop) return;
   var ci = document.getElementById('checkin'), co = document.getElementById('checkout');
-  var MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
-  var SHORT = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-  var DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+  var T = window.T || function (s, v) { return String(s).replace(/\{(\w+)\}/g, function (m, k) { return v && k in v ? v[k] : m; }); };
+  var LANG = (document.documentElement.lang || 'en').slice(0, 2);
+  var cap = function (s) { return s.charAt(0).toUpperCase() + s.slice(1).replace(/\.$/, ''); };
+  var range = function (n, f) { return Array.apply(null, Array(n)).map(function (x, i) { return f(i); }); };
+  var MONTHS = range(12, function (i) { return cap(new Date(2026, i, 1).toLocaleDateString(LANG, { month: 'long' })); });
+  var SHORT = range(12, function (i) { return cap(new Date(2026, i, 1).toLocaleDateString(LANG, { month: 'short' })); });
+  var DAYS = range(7, function (i) { return cap(new Date(2026, 0, 4 + i).toLocaleDateString(LANG, { weekday: 'short' })); }); // Sunday first
+  var WD = range(7, function (i) { return cap(new Date(2026, 0, 5 + i).toLocaleDateString(LANG, { weekday: 'short' })).slice(0, 2); }); // Monday first
   var pad = function (n) { return String(n).padStart(2, '0'); };
   var iso = function (d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); };
   var parse = function (s) { var p = s.split('-'); return new Date(+p[0], +p[1] - 1, +p[2]); };
   var today = function () { var t = new Date(); return new Date(t.getFullYear(), t.getMonth(), t.getDate()); };
-  var nice = function (s) { if (!s) return 'Choose a date'; var d = parse(s); return DAYS[d.getDay()] + ' ' + d.getDate() + ' ' + SHORT[d.getMonth()] + ' ' + d.getFullYear(); };
+  var nice = function (s) { if (!s) return T('Choose a date'); var d = parse(s); return DAYS[d.getDay()] + ' ' + d.getDate() + ' ' + SHORT[d.getMonth()] + ' ' + d.getFullYear(); };
   var state = { field: 'checkin', y: 0, m: 0, a: '', b: '' };
 
   function syncText() {
@@ -23,7 +28,7 @@
     var first = new Date(y, m, 1), dim = new Date(y, m + 1, 0).getDate(), t = today();
     var lead = (first.getDay() + 6) % 7; // weeks start on Monday
     var h = '<div class="dp-month"><div class="dp-title">' + MONTHS[m] + ' ' + y + '</div><div class="dp-grid">';
-    ['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'].forEach(function (w) { h += '<span class="dp-wd">' + w + '</span>'; });
+    WD.forEach(function (w) { h += '<span class="dp-wd">' + w + '</span>'; });
     for (var i = 0; i < lead; i++) h += '<span></span>';
     for (var d = 1; d <= dim; d++) {
       var date = new Date(y, m, d), k = iso(date), cls = 'dp-day';
@@ -40,14 +45,14 @@
   function draw() {
     var y2 = state.m === 11 ? state.y + 1 : state.y, m2 = (state.m + 1) % 12;
     var t = today(), atStart = state.y === t.getFullYear() && state.m === t.getMonth();
-    var hint = state.field === 'checkin' ? 'Choose your arrival date' : 'Choose your departure date';
+    var hint = state.field === 'checkin' ? T('Choose your arrival date') : T('Choose your departure date');
     pop.innerHTML =
-      '<div class="dp-head"><button type="button" class="dp-nav" data-step="-1" aria-label="Previous month"' + (atStart ? ' disabled' : '') + '>&#8249;</button>' +
+      '<div class="dp-head"><button type="button" class="dp-nav" data-step="-1" aria-label="' + T('Previous month') + '"' + (atStart ? ' disabled' : '') + '>&#8249;</button>' +
       '<span class="dp-hint">' + hint + '</span>' +
-      '<button type="button" class="dp-nav" data-step="1" aria-label="Next month">&#8250;</button></div>' +
+      '<button type="button" class="dp-nav" data-step="1" aria-label="' + T('Next month') + '">&#8250;</button></div>' +
       '<div class="dp-months">' + monthHTML(state.y, state.m) + monthHTML(y2, m2) + '</div>' +
-      '<div class="dp-foot"><span>' + (state.a && state.b ? Math.round((parse(state.b) - parse(state.a)) / 864e5) + ' nights' : 'Minimum stay 2 nights') + '</span>' +
-      '<button type="button" class="dp-close">Close</button></div>';
+      '<div class="dp-foot"><span>' + (state.a && state.b ? T('{n} nights', { n: Math.round((parse(state.b) - parse(state.a)) / 864e5) }) : T('Minimum stay 2 nights')) + '</span>' +
+      '<button type="button" class="dp-close">' + T('Close') + '</button></div>';
   }
   function open(field) {
     state.field = field; state.a = ci.value; state.b = co.value;
