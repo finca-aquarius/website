@@ -873,3 +873,18 @@ main>.hero:first-child{padding-top:0}
 .rev-band .gcard,.gcard{border-radius:0;box-shadow:none}
 .rev-nav button{border-radius:0}
 .getting-here{border-radius:0}
+/* welcome: glance in one panel, a step larger */
+.split>.glance{background:var(--paper);padding:clamp(32px,3.6vw,52px) clamp(28px,3.4vw,50px)}
+.glance .eyebrow{margin-bottom:32px}
+.glance-love{gap:36px 36px}
+.glance-love li{gap:16px}
+.glance-love svg{width:28px;height:28px;margin-top:2px}
+.glance-love b{font-size:24px;margin-bottom:4px}
+.glance-love span{font-size:15px}
+/* getting here: an open note, no box */
+.split .getting-here{background:none;padding:0;margin:28px 0 34px;grid-template-columns:28px 1fr;gap:14px}
+.split .getting-here svg{width:28px;height:28px;margin-top:-4px}
+.split .getting-here b{font-size:13px;margin-bottom:8px}
+.split .getting-here span{font-size:15px}
+@media (max-width:560px){.glance-love b{font-size:21px}}
+.split:has(.glance){gap:clamp(40px,5vw,72px)}
