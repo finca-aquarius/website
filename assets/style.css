@@ -1040,3 +1040,4 @@ main>.hero:first-child{padding-top:0}
 .gal-sec.gal-grey .rev-nav button{background:var(--paper)}
 .gal-sec.gal-grey .rev-nav button:hover{background:var(--taupe)}
 .gal-sec.gal-grey .rev-nav button:disabled{background:transparent}
+.faq-acc{max-width:none}
