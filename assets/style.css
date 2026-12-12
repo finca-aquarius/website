@@ -818,3 +818,19 @@ main>.hero:first-child{padding-top:0}
 .rev-nav button:disabled{opacity:1;background:rgba(255,255,255,.45);color:#C9BFAF;box-shadow:none;cursor:default}
 .rev-nav button:disabled:hover{background:rgba(255,255,255,.45);color:#C9BFAF}
 .rev-nav button svg{width:28px;height:14px;stroke-width:2.2}
+/* meet Jan: what guests love + getting here */
+.love-label{font-family:var(--head);font-weight:500;font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--soft);margin:30px 0 16px}
+.love{list-style:none;margin:0 0 28px;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 28px}
+.love li{display:grid;grid-template-columns:24px 1fr;column-gap:14px;row-gap:2px;align-items:start}
+.love svg{grid-row:span 2;color:var(--accent);margin-top:2px}
+.love b{font-family:var(--display);font-weight:500;font-size:21px;line-height:1.2;color:var(--ink)}
+.love span{font-size:14px;line-height:1.5;color:var(--muted)}
+.getting-here{display:grid;grid-template-columns:24px 1fr;gap:14px;background:var(--paper);padding:20px 22px;margin:0 0 30px;border-radius:4px}
+.getting-here svg{color:var(--accent);margin-top:2px}
+.getting-here b{display:block;font-family:var(--head);font-weight:500;font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink);margin-bottom:6px}
+.getting-here span{font-size:14.5px;line-height:1.6;color:var(--muted)}
+@media (max-width:560px){.love{grid-template-columns:1fr}}
+.love li{display:flex;gap:14px}
+.love svg{flex:none;margin-top:3px}
+.love b{display:block;font-size:20px;white-space:nowrap;margin-bottom:3px}
+.love span{display:block}
