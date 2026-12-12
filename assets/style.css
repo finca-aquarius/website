@@ -1153,3 +1153,14 @@ h2.sec-title,.ps-head h2,.acts-head h2,.month-head h2,.g-row h2:not(:has(.script
 .story-intro h2{font-size:clamp(32px,3.2vw,44px)}
 .story-intro .script{font-size:1.35em}
 .story-lead{font-family:var(--sans);font-size:17px;line-height:1.75;color:var(--muted);max-width:38em;margin-top:18px}
+/* our story chapters: smaller framed photos, larger story text */
+.chapter{grid-template-columns:5fr 7fr;gap:clamp(40px,7vw,110px);max-width:1120px;margin-left:auto;margin-right:auto}
+.chapter:nth-child(even){grid-template-columns:7fr 5fr}
+.ch-img{background:var(--bg);padding:14px 14px 18px;transform:rotate(-1.6deg);max-width:420px;justify-self:center}
+.chapter:nth-child(even) .ch-img{transform:rotate(1.6deg)}
+.ch-img img{aspect-ratio:4/5;display:block}
+.ch-num{font-size:40px;margin-bottom:4px}
+.ch-txt h2{font-size:clamp(34px,3.4vw,46px);margin-bottom:22px}
+.ch-txt p:last-child{font-size:19px;line-height:1.75;color:#5E5852;max-width:30em}
+.chapter+.chapter{margin-top:clamp(64px,9vw,128px)}
+@media (max-width:860px){.chapter,.chapter:nth-child(even){grid-template-columns:1fr}.ch-img{max-width:320px}.ch-txt p:last-child{font-size:17px}}
