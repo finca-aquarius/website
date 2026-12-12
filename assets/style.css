@@ -1041,3 +1041,5 @@ main>.hero:first-child{padding-top:0}
 .gal-sec.gal-grey .rev-nav button:hover{background:var(--taupe)}
 .gal-sec.gal-grey .rev-nav button:disabled{background:transparent}
 .faq-acc{max-width:none}
+.meal-note{display:inline-flex;align-self:flex-start;align-items:center;gap:8px;background:var(--paper);color:var(--ink)!important;font-size:14px;font-weight:500;padding:8px 14px;margin:0 0 14px}
+.meal-note svg{color:var(--taupe)}
