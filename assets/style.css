@@ -1135,3 +1135,7 @@ main>.hero:first-child{padding-top:0}
 .story-cta{text-align:center;background:var(--bg)}
 .story-cta .script{margin-left:0}
 @media (max-width:860px){.chapter{grid-template-columns:1fr}.chapter:nth-child(even) .ch-img{order:0}}
+/* one size for plain section headings across all pages (handwritten intros stay larger) */
+h2.sec-title,.ps-head h2,.acts-head h2,.month-head h2,.g-row h2:not(:has(.script)),.story-cta h2{font-size:clamp(32px,3.2vw,44px)}
+/* taller photos on the campsite cards, like the gallery */
+.cp img{aspect-ratio:4/5}
