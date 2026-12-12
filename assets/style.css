@@ -1172,3 +1172,4 @@ h2.sec-title,.ps-head h2,.acts-head h2,.month-head h2,.g-row h2:not(:has(.script
 .hdr2 .nav .nav-lang{font-size:15px;gap:18px}
 body.menu-open .book-float{display:none}
 @media (max-width:760px){.hdr2 .nav{padding:84px 32px 32px}.hdr2 .nav a{font-size:26px}}
+.pano-box h2:not(:has(.script)){font-size:clamp(32px,3.2vw,44px)}
