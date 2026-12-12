@@ -1242,3 +1242,6 @@ body.menu-open .book-float{display:none}
 .perk-pill{background:#EBE1CF;color:#5E5852}
 .perk-pill svg{color:var(--taupe)}
 .perk-pill b{color:var(--ink)}
+/* booking cards: price on its own line, full-width button below */
+.card .foot{flex-direction:column;align-items:stretch;gap:16px}
+.card .foot .btn,.card .foot .link{width:100%;text-align:center;justify-content:center}
