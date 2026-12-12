@@ -752,3 +752,16 @@ main>.hero:first-child{padding-top:150px;box-sizing:border-box}
 h3{font-weight:500}
 .gc-name{font-weight:500}
 @media (max-width:760px){.hdr2 .hdr-link,.lang-inline{font-size:13px}}
+
+/* header v3b: same layout, in a white bar above the hero */
+.site-header.hdr2{background:#fff;margin-bottom:0;color:var(--ink)}
+.hdr2 .hdr-grid{min-height:132px}
+main>.hero:first-child{padding-top:0}
+.hdr2 .menu-toggle,.hdr2 .hdr-link,.hdr2 .logo{color:var(--ink)}
+.hdr2 .logo{color:var(--logo)}
+.hdr2 .menu-toggle:hover,.hdr2 .hdr-link:hover{color:var(--taupe);opacity:1}
+.ring::before{border-color:rgba(116,101,69,.35)}
+.lang-inline span{color:#B3AA9C}
+.lang-inline span.on{color:var(--ink)}
+.logo-stack .lg-sub{border-top-color:var(--hair);color:var(--muted);opacity:1}
+@media (max-width:760px){.site-header.hdr2{margin-bottom:0}.hdr2 .hdr-grid{min-height:84px}main>.hero:first-child{padding-top:0}}
