@@ -1239,3 +1239,6 @@ body.menu-open .book-float{display:none}
 .btn.btn-soft:hover{background:var(--taupe);color:#fff}
 .card .foot{align-items:center}
 .card .foot .btn{white-space:nowrap}
+.perk-pill{background:#EBE1CF;color:#5E5852}
+.perk-pill svg{color:var(--taupe)}
+.perk-pill b{color:var(--ink)}
