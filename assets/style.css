@@ -1221,3 +1221,5 @@ body.menu-open .book-float{display:none}
 @media (max-width:900px){.book-know{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:560px){.book-know{grid-template-columns:1fr}}
 .hdr2 .nav .nav-links a{padding:10px 0}
+/* our story: chapter label as a quiet tracked label instead of handwriting */
+.ch-txt .ch-num{font-family:var(--head);font-weight:500;font-size:13px;letter-spacing:.24em;text-transform:uppercase;color:var(--accent);line-height:1.4;transform:none;margin:0 0 14px}
