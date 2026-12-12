@@ -227,7 +227,13 @@
     $('checkin').value = iso(ci); $('checkin').min = iso(t);
     $('checkout').value = iso(addDays(ci, 3)); $('checkout').min = iso(addDays(t, 1));
     $('search').addEventListener('submit', search);
+    $('checkin').addEventListener('change', function () {
+      var a = $('checkin').value;
+      if (a) { $('checkout').min = iso(addDays(parse(a), 1)); if (!$('checkout').value || $('checkout').value <= a) $('checkout').value = iso(addDays(parse(a), 3)); }
+    });
+    ['checkin', 'checkout', 'guests'].forEach(function (k) { $(k).addEventListener('change', function () { search(); }); });
     renderCards();
+    search();
   }
   if ($('gallery')) {
     $('g-prev').addEventListener('click', function () { g.i = (g.i + D.photos.length - 1) % D.photos.length; drawGallery(); });
