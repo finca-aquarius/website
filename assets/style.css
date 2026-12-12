@@ -1008,3 +1008,9 @@ main>.hero:first-child{padding-top:0}
 .ps-track{gap:20px}
 .ps-track img{flex:0 0 calc((100% - 40px)/3);aspect-ratio:4/5}
 .sec-white:has(+.avail-sec){padding-bottom:clamp(56px,7vw,96px)}
+/* apartments: price details as a quiet line under the cards */
+.price-notes{list-style:none;margin:26px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:12px 32px;font-size:14px;color:var(--muted)}
+.price-notes li{display:flex;align-items:center;gap:9px}
+.price-notes svg{color:var(--accent);flex:none}
+.rev-band.rev-grey{background:var(--bg)}
+.rev-band.rev-grey .gcard,.rev-band.rev-grey .gcards .gcard{background:var(--paper)}
