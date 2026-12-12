@@ -1228,3 +1228,6 @@ body.menu-open .book-float{display:none}
 .dates-head .muted{margin:0}
 .dates-head .perk-note{margin:0;max-width:460px}
 .story-eyebrow{color:var(--accent);letter-spacing:.24em;margin:0 0 14px}
+.perk-pill{display:inline-flex;align-items:center;gap:10px;margin:0;padding:10px 16px;background:var(--paper);font-size:14px;color:var(--muted);transform:rotate(-1.5deg)}
+.perk-pill svg{color:var(--accent);flex:none}
+.perk-pill b{font-weight:500;color:var(--ink)}
