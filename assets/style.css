@@ -765,3 +765,6 @@ main>.hero:first-child{padding-top:0}
 .lang-inline span.on{color:var(--ink)}
 .logo-stack .lg-sub{border-top-color:var(--hair);color:var(--muted);opacity:1}
 @media (max-width:760px){.site-header.hdr2{margin-bottom:0}.hdr2 .hdr-grid{min-height:84px}main>.hero:first-child{padding-top:0}}
+.g-actions{gap:28px}
+.g-actions .link{margin-right:8px}
+.rev-nav button{border-color:rgba(46,44,43,.3)}
