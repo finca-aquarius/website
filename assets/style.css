@@ -1139,3 +1139,12 @@ main>.hero:first-child{padding-top:0}
 h2.sec-title,.ps-head h2,.acts-head h2,.month-head h2,.g-row h2:not(:has(.script)),.story-cta h2{font-size:clamp(32px,3.2vw,44px)}
 /* taller photos on the campsite cards, like the gallery */
 .cp img{aspect-ratio:4/5}
+/* single review as a centred testimonial */
+.testi .wrap{text-align:center;display:flex;flex-direction:column;align-items:center}
+.testi-script{font-size:clamp(56px,6vw,84px);margin:0 0 8px!important;transform:rotate(-4deg)}
+.testi-q{margin:0 0 32px;max-width:860px}
+.testi-q p{font-family:var(--display);font-style:italic;font-weight:500;font-size:clamp(28px,3vw,42px);line-height:1.3;color:var(--ink);margin:0 0 24px;max-width:none}
+.testi-q footer{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 14px;font-size:15px;color:var(--muted)}
+.testi-name{font-weight:500;color:var(--ink)}
+.testi .testi-script{color:var(--accent)!important;margin-bottom:22px!important;line-height:.9}
+.testi .link{align-self:center}
