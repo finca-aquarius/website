@@ -23,8 +23,23 @@
     var note = nights >= 28 ? ', month discount included' : nights >= 7 ? ', week discount included' : '';
     return '$ ' + Math.round(usd * f).toLocaleString('en-US') + ' (₡ ' + Math.round(crc * f).toLocaleString('de-DE') + ')' + note;
   }
+  function perNight(start, nights, guests) {
+    var usd = 0;
+    for (var i = 0; i < nights; i++) usd += rate(addDays(start, i))[2];
+    if (guests > 2) usd += 20 * nights;
+    var f = nights >= 28 ? 0.75 : nights >= 7 ? 6 / 7 : 1;
+    return { avg: Math.round(usd * f / nights), total: Math.round(usd * f), note: nights >= 28 ? 'month discount included' : nights >= 7 ? 'week discount included' : '' };
+  }
+  function lowest() { return Math.min.apply(null, D.seasons.map(function (s) { return s[2]; })); }
+  // Huurkalender's booking form follows the site language via &lang= (gb, nl, de, es, fr)
+  var HK_LANG = { en: 'gb', nl: 'nl', de: 'de', es: 'es', fr: 'fr' }[(document.documentElement.lang || 'en').slice(0, 2)] || 'gb';
+  function withLang(url) {
+    if (!url) return url;
+    url = url.replace(/([?&])lang=[a-z]+&?/, '$1').replace(/[?&]$/, '');
+    return url + (url.indexOf('?') > -1 ? '&' : '?') + 'lang=' + HK_LANG;
+  }
   function bookUrl(id, a, b) {
-    return 'https://www.huurkalender.nl/vacancy/booking/nieuw-' + id + '.html?book_start=' + a + '&book_end=' + b;
+    return withLang('https://www.huurkalender.nl/vacancy/booking/nieuw-' + id + '.html?book_start=' + a + '&book_end=' + b);
   }
 
   /* ---------- Huurkalender, via our own availability function ---------- */
@@ -59,7 +74,8 @@
   /* ---------- cards (know your dates) ---------- */
   var state = { results: {} };
   function renderCards() {
-    var ci = $('checkin').value, co = $('checkout').value, g = +$('guests').value;
+    var browse = !$('checkin');
+    var ci = browse ? '' : $('checkin').value, co = browse ? '' : $('checkout').value, g = browse ? 2 : +$('guests').value;
     var nights = ci && co ? Math.round((parse(co) - parse(ci)) / 864e5) : 0;
     $('cards').innerHTML = '';
     D.rooms.forEach(function (room, idx) {
@@ -67,11 +83,17 @@
       var badge = '<span class="badge">Choose your dates</span>';
       var cta = '<a class="btn btn-soft" href="#dates">Choose dates</a>';
       var price = '<small class="price-note">Price on the next step</small>';
-      if (res === 'loading') badge = '<span class="badge">Checking…</span>';
+      if (browse) {
+        cta = '<a class="btn taupe" href="book.html?room=' + room.id + '#dates">Check availability</a>';
+        price = '<span class="from"><small class="from-pre">From</small> $ ' + lowest() + '</span><small>a night for 2 guests</small>';
+      }
+      if (browse) badge = '';
+      else if (res === 'loading') badge = '<span class="badge">Checking…</span>';
       else if (res && res.available) {
         badge = '<span class="badge ok">Available for your dates</span>';
-        cta = '<a class="btn taupe" href="' + (res.booking_url || bookUrl(room.id, ci, co)) + '">Book now</a>';
-        price = '<span class="from">' + nights + (nights === 1 ? ' night' : ' nights') + '</span><small>Price on the next step</small>';
+        cta = '<a class="btn taupe" href="' + (res.booking_url ? withLang(res.booking_url) : bookUrl(room.id, ci, co)) + '">Book now</a>';
+        var p = perNight(parse(ci), nights, g);
+        price = '<span class="from">$ ' + p.avg + ' <small class="from-pre">a night on average</small></span><small>' + nights + ' nights, about $ ' + p.total.toLocaleString('en-US') + ' in total' + (p.note ? ', ' + p.note : '') + '</small>';
       } else if (res && res.error) {
         badge = '<span class="badge no">' + (res.error.code === 'UNAVAILABLE' ? 'Not available on these dates' : 'Not possible: ' + res.error.message) + '</span>';
         cta = '<a class="btn btn-soft" href="#flexible">See other dates</a>';
@@ -122,7 +144,16 @@
   }
 
   /* ---------- month overview ---------- */
-  var ov = { y: 0, m: 0, nights: {}, sel: null, ro: false };
+  var ov = { y: 0, m: 0, nights: {}, sel: null, ro: false, data: {} };
+  var MIN_NIGHTS = 2;
+  function ym(y, m) { return y + '-' + String(m + 1).padStart(2, '0'); }
+  // is the night starting on this date free? unknown months count as free (Huurkalender checks again on the next step)
+  function nightFree(id, key) {
+    var res = ov.data[key.slice(0, 7)];
+    if (!res || ov.failed) return true;
+    var info = (res.rooms || {})[id] || {};
+    return (info.booked || []).indexOf(key) < 0;
+  }
   function loadMonth() {
     var dim = new Date(ov.y, ov.m + 1, 0).getDate();
     $('month-label').textContent = MONTHS[ov.m] + ' ' + ov.y;
@@ -131,6 +162,7 @@
     var token = ov.y * 12 + ov.m;
     month(ov.y, ov.m).then(function (res) {
       if (token !== ov.y * 12 + ov.m) return;
+      ov.data[ym(ov.y, ov.m)] = res;
       D.rooms.forEach(function (room) {
         var info = (res.rooms || {})[room.id] || {}, booked = info.booked || [], marks = info.days || {};
         ov.nights[room.id] = {}; ov.marks = ov.marks || {}; ov.marks[room.id] = {};
@@ -162,7 +194,12 @@
         else if (ov.failed) { cls += ' unknown'; label += ', unknown'; }
         else if (!ov.nights[room.id][d]) { cls += ' booked'; if (ov.marks && ov.marks[room.id] && ov.marks[room.id][d] === 'a') cls += ' arrive'; label += ', booked'; }
         else { if (ov.marks && ov.marks[room.id] && ov.marks[room.id][d] === 'm') cls += ' depart'; label += ', free'; }
-        if (ov.sel && ov.sel.id === room.id && d >= ov.sel.a && d <= (ov.sel.z || ov.sel.a)) cls += ' sel';
+        var k = iso(date), s = ov.sel;
+        if (s && s.id === room.id) {
+          if (k === s.a && !s.z) cls += ' sel sel-in';
+          else if (s.z && k >= s.a && k < s.z) cls += ' sel' + (k === s.a ? ' sel-in' : '');
+          else if (s.z && k === s.z) cls += ' sel-out';
+        }
         h += ov.ro ? '<span class="' + cls + '" role="img" aria-label="' + label + '"></span>' : '<button type="button" class="' + cls + '" data-id="' + room.id + '" data-d="' + d + '" aria-label="' + label + '"></button>';
       }
       h += '</div></div>';
@@ -172,16 +209,20 @@
     if (ov.failed && $('sum-e')) $('sum-e').textContent = 'Live availability could not be loaded right now. You can still choose nights: they are checked on the next step.';
   }
   function pickNight(id, d) {
-    var date = new Date(ov.y, ov.m, d), err = $('sum-e');
+    var date = new Date(ov.y, ov.m, d), k = iso(date), err = $('sum-e'), s = ov.sel;
     err.textContent = '';
     if (date < today()) return;
-    var free = function (x) { return ov.failed || (ov.nights[id] && ov.nights[id][x]); };
-    if (!free(d)) { err.textContent = 'That night is already booked.'; return; }
-    var s = ov.sel;
-    if (!s || s.id !== id || s.z || d < s.a) { ov.sel = { id: id, a: d, z: null }; }
-    else {
-      for (var i = s.a; i <= d; i++) if (!free(i)) { err.textContent = 'There is a booked night in between. Choose a shorter stay.'; return; }
-      s.z = d;
+    var choosingDeparture = s && s.id === id && !s.z && k > s.a;
+    if (!choosingDeparture) {
+      if (!nightFree(id, k)) { err.textContent = 'That night is already booked. Choose another arrival day.'; return; }
+      ov.sel = { id: id, a: k, z: null };
+    } else {
+      var nights = Math.round((parse(k) - parse(s.a)) / 864e5);
+      if (nights < MIN_NIGHTS) { err.textContent = 'The minimum stay is ' + MIN_NIGHTS + ' nights. Choose a later departure day.'; return; }
+      for (var x = parse(s.a); x < parse(k); x = addDays(x, 1)) {
+        if (!nightFree(id, iso(x))) { err.textContent = 'There is a booked night in between. Choose an earlier departure day.'; return; }
+      }
+      s.z = k;
     }
     drawOverview(false);
     summarize();
@@ -190,13 +231,20 @@
     var s = ov.sel, link = $('sum-book');
     if (!s) return;
     var room = D.rooms.filter(function (r) { return r.id === s.id; })[0];
-    var last = s.z || s.a, n = last - s.a + 1, start = new Date(ov.y, ov.m, s.a), out = new Date(ov.y, ov.m, last + 1);
-    $('sum-t').textContent = room.name + ', ' + n + (n === 1 ? ' night' : ' nights');
-    $('sum-s').textContent = 'Arrive ' + nice(start) + ', leave ' + nice(out) + '. You see the price on the next step' + (n >= 28 ? ', with month discount.' : n >= 7 ? ', with week discount.' : '.');
-    link.href = bookUrl(room.id, iso(start), iso(out));
+    if (!s.z) {
+      $('sum-t').textContent = room.name + ', arrive ' + nice(parse(s.a));
+      $('sum-s').textContent = 'Now click your departure day. The minimum stay is ' + MIN_NIGHTS + ' nights.';
+      link.href = '#flexible'; link.setAttribute('aria-disabled', 'true');
+      return;
+    }
+    var n = Math.round((parse(s.z) - parse(s.a)) / 864e5);
+    $('sum-t').textContent = room.name + ', ' + n + ' nights';
+    var p = perNight(parse(s.a), n, 2);
+    $('sum-s').textContent = 'Arrive ' + nice(parse(s.a)) + ', leave ' + nice(parse(s.z)) + '. About $ ' + p.avg + ' a night on average for 2 guests' + (p.note ? ', ' + p.note : '') + '. Exact price on the next step.';
+    link.href = bookUrl(room.id, s.a, s.z);
     link.removeAttribute('aria-disabled');
-    check(room.id, iso(start), iso(out)).then(function (j) {
-      if (j && !j.available && j.error) $('sum-e').textContent = j.error.code === 'UNAVAILABLE' ? 'These nights cannot be booked together (the minimum stay may apply). Try adding a night.' : j.error.message;
+    check(room.id, s.a, s.z).then(function (j) {
+      if (j && !j.available && j.error) $('sum-e').textContent = j.error.code === 'UNAVAILABLE' ? 'These dates cannot be booked together. Try other dates.' : j.error.message;
     }, function () {});
   }
 
@@ -221,7 +269,8 @@
     $('d-sub').textContent = '1 bedroom · 2 guests + extra bed · ' + r.view + ' · ' + r.rating;
     $('d-view').textContent = r.view;
     $('d-gal').onclick = function () { openGallery(idx, 0); };
-    $('d-book').onclick = function () { hide($('detail')); };
+    if ($('checkin')) $('d-book').onclick = function () { hide($('detail')); };
+    else $('d-book').href = 'book.html?room=' + r.id + '#dates';
     show($('detail'));
   }
 
@@ -252,20 +301,21 @@
       if (m.id === 'gallery' && ev.key === 'ArrowLeft') $('g-prev').click();
     });
   });
+  if ($('cards') && !$('search')) renderCards();
   if ($('overview')) {
     ov.ro = $('overview').hasAttribute('data-view-only');
     if (!ov.ro) {
       $('overview').addEventListener('click', function (ev) { var b = ev.target.closest('.cell'); if (b) pickNight(+b.dataset.id, +b.dataset.d); });
-      $('sum-book').addEventListener('click', function (ev) { if (!ov.sel) { ev.preventDefault(); $('sum-e').textContent = 'Choose your nights in the calendar first.'; } });
+      $('sum-book').addEventListener('click', function (ev) { if (!ov.sel || !ov.sel.z) { ev.preventDefault(); $('sum-e').textContent = ov.sel ? 'Now click your departure day in the calendar.' : 'Click your arrival day in the calendar first.'; } });
     }
     $('prev').addEventListener('click', function () {
       if (ov.y === t.getFullYear() && ov.m === t.getMonth()) return;
-      ov.m--; if (ov.m < 0) { ov.m = 11; ov.y--; } ov.sel = null; if ($('sum-e')) $('sum-e').textContent = ''; loadMonth();
+      ov.m--; if (ov.m < 0) { ov.m = 11; ov.y--; } if ($('sum-e')) $('sum-e').textContent = ''; loadMonth();
     });
-    $('next').addEventListener('click', function () { ov.m++; if (ov.m > 11) { ov.m = 0; ov.y++; } ov.sel = null; if ($('sum-e')) $('sum-e').textContent = ''; loadMonth(); });
+    $('next').addEventListener('click', function () { ov.m++; if (ov.m > 11) { ov.m = 0; ov.y++; } if ($('sum-e')) $('sum-e').textContent = ''; loadMonth(); });
     ov.y = t.getFullYear(); ov.m = t.getMonth();
     loadMonth();
   }
   var room = new URLSearchParams(location.search).get('room');
-  if (room && $('detail')) { var i = D.rooms.findIndex(function (r) { return String(r.id) === room; }); if (i >= 0) openDetail(i); }
+  if (room && $('detail') && $('checkin') && location.hash !== '#dates') { var i = D.rooms.findIndex(function (r) { return String(r.id) === room; }); if (i >= 0) openDetail(i); }
 })();
