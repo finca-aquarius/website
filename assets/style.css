@@ -936,3 +936,9 @@ main>.hero:first-child{padding-top:0}
 .gcards .gcard{border-radius:0;box-shadow:none}
 .rev-band .g-head{gap:20px}
 .rev-band .g-score{font-family:var(--display);font-size:44px;font-variant-numeric:lining-nums}
+/* reviews: white section like the other white bands, cards in the soft grey */
+.rev-band{background:var(--paper)}
+.rev-band .gcard,.rev-band .gcards .gcard{background:var(--bg);box-shadow:none;border-radius:0}
+.rev-band .rev-nav button{background:var(--bg);box-shadow:none}
+.rev-band .rev-nav button:hover{background:var(--taupe);color:#fff}
+.rev-band .rev-nav button:disabled,.rev-band .rev-nav button:disabled:hover{background:transparent;box-shadow:inset 0 0 0 1px rgba(116,101,69,.12);color:rgba(116,101,69,.3)}
