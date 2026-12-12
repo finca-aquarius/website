@@ -630,3 +630,6 @@ h3{font-family:var(--head);text-transform:uppercase;letter-spacing:.16em;font-si
 .ratings .pf-score small{font-family:var(--head);font-size:15px;font-weight:400;color:var(--muted);margin-left:4px}
 .ratings .pf-count{grid-area:count;flex-basis:auto;margin:0;font-size:14px;color:var(--muted)}
 @media (max-width:640px){.ratings .pf-score{font-size:38px}.ratings .pf-name{font-size:12px}}
+.ratings .pf-name{display:inline-flex;align-items:center;gap:8px}
+.pf-ico{width:15px;height:15px;fill:currentColor;flex:none;opacity:.85}
+.pf-name:has(.pf-ico){display:inline-flex;align-items:center;gap:8px}
