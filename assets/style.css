@@ -1245,3 +1245,16 @@ body.menu-open .book-float{display:none}
 /* booking cards: price on its own line, full-width button below */
 .card .foot{flex-direction:column;align-items:stretch;gap:16px}
 .card .foot .btn,.card .foot .link{width:100%;text-align:center;justify-content:center}
+/* booking cards: gallery and description pop-ups */
+.card .photo{cursor:pointer;display:block;width:100%;border:0;padding:0;position:relative}
+.card .photo img{transition:transform .5s ease}
+.card .photo:hover img{transform:scale(1.03)}
+.card .chip{left:14px;bottom:14px;font-family:var(--head);font-weight:500;font-size:12px;letter-spacing:.12em;text-transform:uppercase;padding:8px 12px;background:rgba(255,253,249,.94);color:var(--ink)}
+.card .chip svg{color:var(--taupe)}
+.more-btn{align-self:flex-start;margin-top:10px;background:none;border:0;padding:0 0 4px;cursor:pointer;font-family:var(--display);font-style:italic;font-weight:500;font-size:19px;color:var(--ink);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 8' preserveAspectRatio='none'%3E%3Cpath d='M2 5.5C40 2.5 80 6.5 120 4S180 2.6 198 4.2' fill='none' stroke='%239A8562' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:left bottom;background-size:100% 6px}
+.more-btn:hover{color:var(--taupe)}
+.sheet{border-radius:0}
+.sheet .content{padding:32px 36px 36px}
+.sheet h2{font-family:var(--display);font-weight:500}
+.sheet .facts small{font-family:var(--head);font-weight:500;letter-spacing:.14em;text-transform:uppercase;font-size:11px;margin-bottom:4px}
+.d-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding-top:18px}

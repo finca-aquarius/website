@@ -75,10 +75,14 @@
       var el = document.createElement('article');
       el.className = 'card';
       el.innerHTML =
-        '<div class="photo"><img src="' + room.img + '" alt="' + room.name + '" loading="lazy"></div>' +
+        '<button class="photo" type="button" aria-label="Open photo gallery of ' + room.name + '"><img src="' + room.img + '" alt="' + room.name + '" loading="lazy">' +
+        '<span class="chip"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>' + D.photos.length + ' photos</span></button>' +
         '<div class="body">' + badge + '<h3>' + room.name + '</h3><p class="sub">' + room.view + '</p>' +
         '<p class="sub rating"><span class="stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span> ' + room.rating + '</p>' +
+        '<button class="more-btn" type="button">About this apartment</button>' +
         '<div class="foot"><div class="price">' + price + '</div>' + cta + '</div></div>';
+      el.querySelector('.photo').addEventListener('click', function () { openGallery(idx, 0); });
+      el.querySelector('.more-btn').addEventListener('click', function () { openDetail(idx); });
       $('cards').appendChild(el);
     });
   }
