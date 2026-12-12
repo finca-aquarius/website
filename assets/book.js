@@ -155,7 +155,7 @@
         var date = new Date(ov.y, ov.m, d), cls = 'cell', label = room.name + ', ' + nice(date);
         if (date < t) { cls += ' past'; label += ', past'; }
         else if (loading) { cls += ' loading'; }
-        else if (ov.failed) { label += ', unknown'; }
+        else if (ov.failed) { cls += ' unknown'; label += ', unknown'; }
         else if (!ov.nights[room.id][d]) { cls += ' booked'; label += ', booked'; }
         else label += ', free';
         if (ov.sel && ov.sel.id === room.id && d >= ov.sel.a && d <= (ov.sel.z || ov.sel.a)) cls += ' sel';
@@ -164,6 +164,7 @@
       h += '</div></div>';
     });
     $('overview').innerHTML = h;
+    if ($('ov-note')) $('ov-note').hidden = !ov.failed;
     if (ov.failed && $('sum-e')) $('sum-e').textContent = 'Live availability could not be loaded right now. You can still choose nights: they are checked on the next step.';
   }
   function pickNight(id, d) {

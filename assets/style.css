@@ -1270,3 +1270,6 @@ body.menu-open .book-float{display:none}
 #dates .search input,#dates .search select{font-weight:400;color:var(--ink)}
 /* flexible calendar: no grey block behind the grid on the white section */
 #flexible .overview{background:none;padding:8px 0 0;border:0}
+/* calendar: unknown nights are neutral, never green */
+.cell.unknown{background:#EFECE6;border-color:transparent}
+.ov-note{font-size:14px;color:#8A4A33;margin:0 0 14px}
