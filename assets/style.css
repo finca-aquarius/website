@@ -2,7 +2,10 @@
   --bg:#F5F3EF;--paper:#FFFDF9;--ink:#2E2C2B;--muted:#5E5850;--soft:#857D73;
   --line:#2E2C2B;--hair:#DAD5CC;--taupe:#746545;--logo:#6B5B4B;
   --free:#DCE8D2;--free-line:#A9C196;
-  --sans:Lato,"Helvetica Neue",Arial,sans-serif;
+  --sans:futura-pt,Futura,Jost,"Century Gothic",sans-serif;
+  --display:"Cormorant Garamond",Georgia,serif;
+  --script:Allison,"Brush Script MT",cursive;
+  --sage:#8FA897;
   --head:futura-pt,Futura,Jost,"Century Gothic",sans-serif;
   --btn:futura-pt,Futura,Jost,"Century Gothic",sans-serif;--quote:"Cormorant Garamond",Georgia,serif;
 }
@@ -569,3 +572,18 @@ h3{font-size:17px}
 .btn{font-weight:500;font-size:12px;letter-spacing:.14em}
 .acc summary,.faq-acc summary{font-family:var(--sans)}
 .tile{background:var(--bg);border:0}
+
+/* story style: serif display headings in sentence case, a handwritten accent word,
+   Futura for text and tracked uppercase labels */
+body{font-weight:400;color:var(--ink)}
+.split p,.story-txt>p,.band p,.pano-box p{color:#6B655E}
+h1,h2{font-family:var(--display);font-weight:500;text-transform:none;letter-spacing:0;line-height:1.02;font-variant-numeric:lining-nums}
+h1{font-size:clamp(44px,6vw,80px)}
+h2{font-size:clamp(40px,4.6vw,62px)}
+.script{display:block;font-family:var(--script);font-weight:400;color:var(--sage);font-size:1.45em;line-height:.62;letter-spacing:0;margin:0 0 .06em .5em;transform:rotate(-5deg);transform-origin:left bottom;pointer-events:none}
+.pano-box .script,.band .script{margin-left:0}
+h3{font-family:var(--head);text-transform:uppercase;letter-spacing:.16em;font-size:15px;font-weight:400}
+.eyebrow,.hero-eyebrow,.rt-title{font-family:var(--head);letter-spacing:.22em}
+.split h2{margin-bottom:32px}
+.story-txt h2{margin-bottom:24px}
+.story-txt .eyebrow{margin-bottom:34px}
