@@ -1267,3 +1267,4 @@ body.menu-open .book-float{display:none}
 .more-btn{font-family:var(--sans);font-style:normal;font-weight:400;font-size:14px;color:var(--muted);background-image:none;text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:4px;padding:0;margin-top:12px}
 .more-btn:hover{color:var(--ink)}
 #dates .search input,#dates .search select{font-family:var(--sans);font-weight:300;font-size:15px;color:#4A4540;letter-spacing:.02em}
+#dates .search input,#dates .search select{font-weight:400;color:var(--ink)}
