@@ -995,3 +995,16 @@ main>.hero:first-child{padding-top:0}
 .points{gap:28px}
 .points div{border-top:0;padding-top:0}
 .points h3{font-family:var(--display);font-weight:500;font-size:24px;letter-spacing:0;text-transform:none;margin-bottom:8px}
+/* apartments: availability between the apartments and the photos */
+.avail-sec{background:var(--bg)}
+.avail-sec .overview{background:var(--paper)}
+.avail-sec .summary{background:var(--paper)}
+.avail-sec .month-nav button{background:var(--paper)}
+.avail-sec .month-nav button:hover{background:var(--taupe)}
+/* photo gallery as its own white frame, larger photos */
+.gal-sec{padding-top:clamp(56px,7vw,96px)}
+.gal-sec .ps-head{margin-bottom:28px;align-items:flex-end}
+.gal-sec .ps-head h2{margin:0}
+.ps-track{gap:20px}
+.ps-track img{flex:0 0 calc((100% - 40px)/3);aspect-ratio:4/5}
+.sec-white:has(+.avail-sec){padding-bottom:clamp(56px,7vw,96px)}

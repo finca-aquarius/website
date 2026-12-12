@@ -218,14 +218,19 @@
     show($('detail'));
   }
 
-  /* ---------- wire up ---------- */
+  /* ---------- wire up (each part only when it is on the page) ---------- */
   var t = today(), ci = addDays(t, 14);
-  $('checkin').value = iso(ci); $('checkin').min = iso(t);
-  $('checkout').value = iso(addDays(ci, 3)); $('checkout').min = iso(addDays(t, 1));
-  $('search').addEventListener('submit', search);
-  $('g-prev').addEventListener('click', function () { g.i = (g.i + D.photos.length - 1) % D.photos.length; drawGallery(); });
-  $('g-next').addEventListener('click', function () { g.i = (g.i + 1) % D.photos.length; drawGallery(); });
-  $('g-thumbs').addEventListener('click', function (ev) { var b = ev.target.closest('button'); if (b) { g.i = +b.dataset.i; drawGallery(); } });
+  if ($('search')) {
+    $('checkin').value = iso(ci); $('checkin').min = iso(t);
+    $('checkout').value = iso(addDays(ci, 3)); $('checkout').min = iso(addDays(t, 1));
+    $('search').addEventListener('submit', search);
+    renderCards();
+  }
+  if ($('gallery')) {
+    $('g-prev').addEventListener('click', function () { g.i = (g.i + D.photos.length - 1) % D.photos.length; drawGallery(); });
+    $('g-next').addEventListener('click', function () { g.i = (g.i + 1) % D.photos.length; drawGallery(); });
+    $('g-thumbs').addEventListener('click', function (ev) { var b = ev.target.closest('button'); if (b) { g.i = +b.dataset.i; drawGallery(); } });
+  }
   document.querySelectorAll('.modal').forEach(function (m) {
     m.addEventListener('click', function (ev) { if (ev.target === m || ev.target.closest('[data-close]')) hide(m); });
     m.addEventListener('keydown', function (ev) {
@@ -234,16 +239,17 @@
       if (m.id === 'gallery' && ev.key === 'ArrowLeft') $('g-prev').click();
     });
   });
-  $('overview').addEventListener('click', function (ev) { var b = ev.target.closest('.cell'); if (b) pickNight(+b.dataset.id, +b.dataset.d); });
-  $('sum-book').addEventListener('click', function (ev) { if (!ov.sel) { ev.preventDefault(); $('sum-e').textContent = 'Choose your nights in the calendar first.'; } });
-  $('prev').addEventListener('click', function () {
-    if (ov.y === t.getFullYear() && ov.m === t.getMonth()) return;
-    ov.m--; if (ov.m < 0) { ov.m = 11; ov.y--; } ov.sel = null; $('sum-e').textContent = ''; loadMonth();
-  });
-  $('next').addEventListener('click', function () { ov.m++; if (ov.m > 11) { ov.m = 0; ov.y++; } ov.sel = null; $('sum-e').textContent = ''; loadMonth(); });
-  ov.y = t.getFullYear(); ov.m = t.getMonth();
-  renderCards();
-  loadMonth();
+  if ($('overview')) {
+    $('overview').addEventListener('click', function (ev) { var b = ev.target.closest('.cell'); if (b) pickNight(+b.dataset.id, +b.dataset.d); });
+    $('sum-book').addEventListener('click', function (ev) { if (!ov.sel) { ev.preventDefault(); $('sum-e').textContent = 'Choose your nights in the calendar first.'; } });
+    $('prev').addEventListener('click', function () {
+      if (ov.y === t.getFullYear() && ov.m === t.getMonth()) return;
+      ov.m--; if (ov.m < 0) { ov.m = 11; ov.y--; } ov.sel = null; $('sum-e').textContent = ''; loadMonth();
+    });
+    $('next').addEventListener('click', function () { ov.m++; if (ov.m > 11) { ov.m = 0; ov.y++; } ov.sel = null; $('sum-e').textContent = ''; loadMonth(); });
+    ov.y = t.getFullYear(); ov.m = t.getMonth();
+    loadMonth();
+  }
   var room = new URLSearchParams(location.search).get('room');
-  if (room) { var i = D.rooms.findIndex(function (r) { return String(r.id) === room; }); if (i >= 0) openDetail(i); }
+  if (room && $('detail')) { var i = D.rooms.findIndex(function (r) { return String(r.id) === room; }); if (i >= 0) openDetail(i); }
 })();
