@@ -551,23 +551,6 @@ p{margin:0 0 1em}
 .faq-acc summary{text-transform:none;font-size:17px;letter-spacing:0;gap:24px}
 .faq-acc .body p{margin:0}
 
-/* explore tiles: editorial, staggered photos with captions on the image */
-.tiles-sec{background:var(--bg)}
-.tiles{gap:clamp(14px,1.6vw,24px);align-items:start}
-.tile{position:relative;display:block;aspect-ratio:auto;overflow:hidden;background:#CFC8BC;border:0;border-radius:0;color:#fff}
-.tile:nth-child(even){margin-top:clamp(40px,5vw,72px)}
-.tile img{width:100%;height:auto;aspect-ratio:2/3;object-fit:cover;border-radius:0;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
-.tile::before{content:none}
-.tile::after{display:block;content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(20,17,14,.68) 0%,rgba(20,17,14,.2) 38%,rgba(20,17,14,0) 60%);pointer-events:none}
-.tile:hover img{transform:scale(1.045)}
-.t-txt{position:absolute;left:0;right:0;bottom:0;z-index:1;padding:0 clamp(18px,1.8vw,28px) clamp(20px,2vw,30px);background:none;color:#fff;display:flex;flex-direction:column;gap:6px}
-.t-txt b{font-family:var(--quote);font-weight:500;font-size:clamp(26px,2.2vw,32px);line-height:1.05;text-transform:none;letter-spacing:0}
-.t-txt span{font-size:14px;line-height:1.5;color:rgba(255,255,255,.86);max-width:28ch}
-.tile:hover b{text-decoration:none}
-.tile:focus-visible{outline:2px solid var(--taupe);outline-offset:4px}
-@media (max-width:1000px){.tile:nth-child(even){margin-top:0}.tile:nth-child(2),.tile:nth-child(4){margin-top:40px}}
-@media (max-width:520px){.tile:nth-child(n){margin-top:0}.tile img{aspect-ratio:4/5}}
-@media (prefers-reduced-motion:reduce){.tile img{transition:none}.tile:hover img{transform:none}}
 
 /* score band under the hero: no bottom border */
 .ratings{border-bottom:0}
