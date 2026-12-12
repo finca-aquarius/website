@@ -59,7 +59,7 @@
       var res = state.results[room.id];
       var badge = '<span class="badge">Choose your dates</span>';
       var cta = '<a class="btn btn-soft" href="#dates">Choose dates</a>';
-      var price = '<span class="from">From $ 88 a night</span>';
+      var price = '<small class="price-note">Price on the next step</small>';
       if (res === 'loading') badge = '<span class="badge">Checking…</span>';
       else if (res && res.available) {
         badge = '<span class="badge ok">Available for your dates</span>';
@@ -79,6 +79,12 @@
         '<span class="chip"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>' + D.photos.length + ' photos</span></button>' +
         '<div class="body">' + badge + '<h3>' + room.name + '</h3><p class="sub">' + room.view + '</p>' +
         '<p class="sub rating"><span class="stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span> ' + room.rating + '</p>' +
+        '<ul class="mini">' +
+        '<li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6M3 18h18M3 21v-3M21 21v-3M6 10V7a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v3M12 10V7a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v3"/></svg>King-size bed</li>' +
+        '<li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c.5-3.5 3-5.5 6-5.5s5.5 2 6 5.5M15 14.5c3 0 5 1.8 5.5 5"/></svg>2 + 1 guests</li>' +
+        '<li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16"/><path d="M4 9h5V4"/></svg>54 m&sup2;</li>' +
+        '<li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5a10 10 0 0 1 14 0M8 15.5a6 6 0 0 1 8 0"/><circle cx="12" cy="19" r="1"/></svg>Fast wifi</li>' +
+        '</ul>' +
         '<button class="more-btn" type="button">About this apartment</button>' +
         '<div class="foot"><div class="price">' + price + '</div>' + cta + '</div></div>';
       el.querySelector('.photo').addEventListener('click', function () { openGallery(idx, 0); });
