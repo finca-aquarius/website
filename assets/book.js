@@ -233,11 +233,13 @@
       ov.sel = { id: id, a: k, z: null };
     } else {
       var nights = Math.round((parse(k) - parse(s.a)) / 864e5);
-      if (nights < MIN_NIGHTS) { err.textContent = T('The minimum stay is {n} nights. Choose a later departure day.', { n: MIN_NIGHTS }); return; }
+      var stretched = false;
+      if (nights < MIN_NIGHTS) { k = iso(addDays(parse(s.a), MIN_NIGHTS)); stretched = true; }
       for (var x = parse(s.a); x < parse(k); x = addDays(x, 1)) {
-        if (!nightFree(id, iso(x))) { err.textContent = T('There is a booked night in between. Choose an earlier departure day.'); return; }
+        if (!nightFree(id, iso(x))) { err.textContent = stretched ? T('The minimum stay is {n} nights. Choose another arrival day.', { n: MIN_NIGHTS }) : T('There is a booked night in between. Choose an earlier departure day.'); return; }
       }
       s.z = k;
+      if (stretched) { drawOverview(false); summarize(); err.textContent = T('The minimum stay is {n} nights, so we chose {date} as your departure day.', { n: MIN_NIGHTS, date: nice(parse(k)) }); return; }
     }
     drawOverview(false);
     summarize();
@@ -290,7 +292,7 @@
   }
 
   /* ---------- availability pop-up for one apartment ---------- */
-  var rc = { idx: 0, y: 0, m: 0, a: '', z: '', data: {} };
+  var rc = { idx: -1, y: 0, m: 0, a: '', z: '', step: 'a', data: {} };
   function rcModal() {
     var m = $('roomcal');
     if (m) return m;
@@ -299,6 +301,7 @@
     m.innerHTML = '<div class="sheet rc-sheet" role="dialog" aria-modal="true" aria-labelledby="rc-name">' +
       '<div class="rc-top"><div><h3 id="rc-name"></h3><p class="muted" id="rc-hint"></p></div>' +
       '<button class="close" type="button" data-close aria-label="' + T('Close') + '">&times;</button></div>' +
+      '<div class="rc-steps" id="rc-steps"></div>' +
       '<div class="rc-nav"><button type="button" class="dp-nav" id="rc-prev" aria-label="' + T('Previous month') + '">&#8249;</button>' +
       '<button type="button" class="dp-nav" id="rc-next" aria-label="' + T('Next month') + '">&#8250;</button></div>' +
       '<div class="rc-months" id="rc-months"></div>' +
@@ -308,10 +311,16 @@
     document.body.appendChild(m);
     m.addEventListener('click', function (ev) {
       if (ev.target === m || ev.target.closest('[data-close]')) { hide(m); return; }
+      var st = ev.target.closest('.rc-step');
+      if (st && !st.disabled) { rc.step = st.dataset.step; $('rc-e').textContent = ''; rcDraw(); return; }
       var d = ev.target.closest('.rc-day');
       if (d && !d.disabled) rcPick(d.dataset.d);
     });
     m.addEventListener('keydown', function (ev) { if (ev.key === 'Escape') hide(m); });
+    m.addEventListener('mouseover', function (ev) {
+      var d = ev.target.closest('.rc-day'), on = rc.step === 'z' && rc.a && d && d.dataset.d > rc.a ? d.dataset.d : '';
+      m.querySelectorAll('.rc-day').forEach(function (b) { b.classList.toggle('hov', !!on && b.dataset.d > rc.a && b.dataset.d <= on); });
+    });
     m.querySelector('#rc-prev').addEventListener('click', function () { var t = today(); if (rc.y === t.getFullYear() && rc.m === t.getMonth()) return; rc.m--; if (rc.m < 0) { rc.m = 11; rc.y--; } rcLoad(); });
     m.querySelector('#rc-next').addEventListener('click', function () { rc.m++; if (rc.m > 11) { rc.m = 0; rc.y++; } rcLoad(); });
     m.querySelector('#rc-book').addEventListener('click', function (ev) { if (!rc.z) { ev.preventDefault(); $('rc-e').textContent = rc.a ? T('Now click your departure day in the calendar.') : T('Click your arrival day in the calendar first.'); } });
@@ -350,7 +359,7 @@
         else if (mark === 'm') cls += ' depart';
       }
       if (rc.a && !rc.z && k === rc.a) cls += ' sel sel-in';
-      else if (rc.z && k >= rc.a && k < rc.z) cls += ' sel' + (k === rc.a ? ' sel-in' : '');
+      else if (rc.a && rc.z && k >= rc.a && k < rc.z) cls += ' sel' + (k === rc.a ? ' sel-in' : '');
       else if (rc.z && k === rc.z) cls += ' sel-out';
       h += '<button type="button" class="' + cls + '" data-d="' + k + '"' + (dis ? ' disabled' : '') + ' aria-label="' + nice(date) + '"><span>' + d + '</span></button>';
     }
@@ -359,7 +368,8 @@
   function rcDraw() {
     var y2 = rc.m === 11 ? rc.y + 1 : rc.y, m2 = (rc.m + 1) % 12, room = D.rooms[rc.idx];
     $('rc-months').innerHTML = rcMonth(rc.y, rc.m) + rcMonth(y2, m2);
-    $('rc-hint').textContent = !rc.a || rc.z ? T('Click your arrival day, then your departure day.') + ' ' + T('Minimum stay 2 nights') + '.' : T('Now click your departure day in the calendar.');
+    $('rc-steps').innerHTML = rcSteps();
+    $('rc-hint').textContent = rc.step === 'z' ? T('Now choose your departure date.') + ' ' + T('Minimum stay 2 nights') + '.' : rc.step === 'done' ? T('Your dates are set. Click Arrival or Departure to change them.') : T('First choose your arrival date.');
     var link = $('rc-book');
     if (rc.z) {
       var n = Math.round((parse(rc.z) - parse(rc.a)) / 864e5), p = perNight(parse(rc.a), n, 2);
@@ -370,28 +380,42 @@
       link.href = '#'; link.setAttribute('aria-disabled', 'true');
     }
   }
+  // two clear steps: first the arrival date, then the departure date; click a step box to change it
   function rcPick(k) {
-    var e = $('rc-e'); e.textContent = '';
-    if (rc.a && rc.z && k !== rc.a) {
-      var a2 = k < rc.a ? k : rc.a, z2 = k < rc.a ? rc.z : k;
-      if (Math.round((parse(z2) - parse(a2)) / 864e5) < MIN_NIGHTS) { e.textContent = T('The minimum stay is {n} nights.', { n: MIN_NIGHTS }); return; }
-      for (var y = parse(a2); y < parse(z2); y = addDays(y, 1)) if (!rcFree(iso(y))) { e.textContent = T('There is a booked night in between, so your stay stays as it was.'); return; }
-      rc.a = a2; rc.z = z2; rcDraw(); return;
+    var e = $('rc-e'); e.textContent = ''; e.className = 'error';
+    if (rc.step === 'z' && rc.a && k > rc.a) {
+      var note = '';
+      if (Math.round((parse(k) - parse(rc.a)) / 864e5) < MIN_NIGHTS) {
+        k = iso(addDays(parse(rc.a), MIN_NIGHTS));
+        note = T('The minimum stay is {n} nights, so we chose {date} as your departure day.', { n: MIN_NIGHTS, date: nice(parse(k)) });
+      }
+      for (var x = parse(rc.a); x < parse(k); x = addDays(x, 1)) if (!rcFree(iso(x))) { e.textContent = note ? T('The minimum stay is {n} nights. Choose another arrival day.', { n: MIN_NIGHTS }) : T('There is a booked night in between. Choose an earlier departure day.'); return; }
+      rc.z = k; rc.step = 'done';
+      rcDraw();
+      if (note) { e.className = 'note'; e.textContent = note; }
+      else check(D.rooms[rc.idx].id, rc.a, rc.z).then(function (j) { if (j && !j.available && j.error) e.textContent = T('These dates cannot be booked together. Try other dates.'); }, function () {});
+      return;
     }
-    if (rc.a && !rc.z && k > rc.a) {
-      if (Math.round((parse(k) - parse(rc.a)) / 864e5) < MIN_NIGHTS) { e.textContent = T('The minimum stay is {n} nights. Choose a later departure day.', { n: MIN_NIGHTS }); return; }
-      for (var x = parse(rc.a); x < parse(k); x = addDays(x, 1)) if (!rcFree(iso(x))) { e.textContent = T('There is a booked night in between. Choose an earlier departure day.'); return; }
-      rc.z = k;
-    } else {
-      if (!rcFree(k)) { e.textContent = T('That night is already booked. Choose another arrival day.'); return; }
-      rc.a = k; rc.z = '';
-    }
+    // choosing (or re-choosing) the arrival date
+    if (!rcFree(k)) { e.textContent = T('That night is already booked. Choose another arrival day.'); return; }
+    var keep = rc.z && rc.z > k && Math.round((parse(rc.z) - parse(k)) / 864e5) >= MIN_NIGHTS;
+    if (keep) for (var y = parse(k); y < parse(rc.z); y = addDays(y, 1)) if (!rcFree(iso(y))) { keep = false; break; }
+    rc.a = k; if (!keep) rc.z = '';
+    rc.step = rc.z ? 'done' : 'z';
     rcDraw();
-    if (rc.z) check(D.rooms[rc.idx].id, rc.a, rc.z).then(function (j) { if (j && !j.available && j.error) e.textContent = T('These dates cannot be booked together. Try other dates.'); }, function () {});
+  }
+  function rcSteps() {
+    var box = function (key, label, val) {
+      var on = rc.step === key || (key === 'a' && !rc.a);
+      return '<button type="button" class="rc-step' + (on ? ' on' : '') + '" data-step="' + key + '"' + (key === 'z' && !rc.a ? ' disabled' : '') + '>' +
+        '<small>' + label + '</small><span>' + (val ? nice(parse(val)) : T('Choose a date')) + '</span></button>';
+    };
+    return box('a', T('Arrival'), rc.a) + '<span class="rc-arrow" aria-hidden="true">&#8594;</span>' + box('z', T('Departure'), rc.z);
   }
   function openRoomCal(idx, start) {
     var m = rcModal(), base = start ? parse(start) : today();
     if (rc.idx !== idx) { rc.a = ''; rc.z = ''; }
+    rc.step = rc.a && rc.z ? 'done' : rc.a ? 'z' : 'a';
     rc.idx = idx; rc.y = base.getFullYear(); rc.m = base.getMonth();
     $('rc-name').textContent = T('When is {room} free?', { room: D.rooms[idx].name });
     $('rc-e').textContent = '';
