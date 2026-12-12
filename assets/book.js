@@ -126,15 +126,19 @@
   function loadMonth() {
     var dim = new Date(ov.y, ov.m + 1, 0).getDate();
     $('month-label').textContent = MONTHS[ov.m] + ' ' + ov.y;
-    ov.nights = {}; ov.failed = false;
+    ov.nights = {}; ov.marks = {}; ov.failed = false;
     drawOverview(true);
     var token = ov.y * 12 + ov.m;
     month(ov.y, ov.m).then(function (res) {
       if (token !== ov.y * 12 + ov.m) return;
       D.rooms.forEach(function (room) {
-        var booked = ((res.rooms || {})[room.id] || {}).booked || [];
-        ov.nights[room.id] = {};
-        for (var d = 1; d <= dim; d++) ov.nights[room.id][d] = booked.indexOf(iso(new Date(ov.y, ov.m, d))) < 0;
+        var info = (res.rooms || {})[room.id] || {}, booked = info.booked || [], marks = info.days || {};
+        ov.nights[room.id] = {}; ov.marks = ov.marks || {}; ov.marks[room.id] = {};
+        for (var d = 1; d <= dim; d++) {
+          var key = iso(new Date(ov.y, ov.m, d));
+          ov.nights[room.id][d] = booked.indexOf(key) < 0;
+          ov.marks[room.id][d] = marks[key] || '';
+        }
       });
       drawOverview(false);
     }, function () {
@@ -156,8 +160,8 @@
         if (date < t) { cls += ' past'; label += ', past'; }
         else if (loading) { cls += ' loading'; }
         else if (ov.failed) { cls += ' unknown'; label += ', unknown'; }
-        else if (!ov.nights[room.id][d]) { cls += ' booked'; label += ', booked'; }
-        else label += ', free';
+        else if (!ov.nights[room.id][d]) { cls += ' booked'; if (ov.marks && ov.marks[room.id] && ov.marks[room.id][d] === 'a') cls += ' arrive'; label += ', booked'; }
+        else { if (ov.marks && ov.marks[room.id] && ov.marks[room.id][d] === 'm') cls += ' depart'; label += ', free'; }
         if (ov.sel && ov.sel.id === room.id && d >= ov.sel.a && d <= (ov.sel.z || ov.sel.a)) cls += ' sel';
         h += ov.ro ? '<span class="' + cls + '" role="img" aria-label="' + label + '"></span>' : '<button type="button" class="' + cls + '" data-id="' + room.id + '" data-d="' + d + '" aria-label="' + label + '"></button>';
       }

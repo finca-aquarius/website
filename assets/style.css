@@ -1273,3 +1273,17 @@ body.menu-open .book-float{display:none}
 /* calendar: unknown nights are neutral, never green */
 .cell.unknown{background:#EFECE6;border-color:transparent}
 .ov-note{font-size:14px;color:#8A4A33;margin:0 0 14px}
+
+/* calendar in Huurkalender's colours: green free, coral booked, diagonal halves for arrival and departure days */
+.ov-days{gap:1px}
+.cell{height:28px;border:0;background:#DDFFCD}
+.cell.booked{background:#F07E6F;cursor:not-allowed}
+.cell.booked.arrive{background:linear-gradient(to bottom right,#DDFFCD 50%,#F07E6F 50%)}
+.cell.depart{background:linear-gradient(to bottom right,#F07E6F 50%,#DDFFCD 50%)}
+.cell.past{background:#EFECE6}
+.cell.unknown{background:#EFECE6}
+.cell.sel{background:var(--taupe)}
+.cell:hover{outline:2px solid var(--ink);outline-offset:-2px}
+.cell.booked:hover,.cell.past:hover,#overview[data-view-only] .cell:hover{outline:0}
+.legend i.lg-free{background:#DDFFCD}
+.legend i.lg-booked{background:#F07E6F}

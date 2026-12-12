@@ -43,11 +43,14 @@ export function bookedNights(raw, month) {
   const rooms = {};
   for (const id of ROOMS) {
     const days = (raw && raw[id]) || {};
-    rooms[id] = {
-      booked: Object.keys(days)
-        .filter((d) => d.startsWith(month) && days[d] && days[d].part_2)
-        .sort(),
-    };
+    const inMonth = Object.keys(days).filter((d) => d.startsWith(month)).sort();
+    // per day: "b" whole day taken, "a" arrival (afternoon taken), "m" departure (morning taken)
+    const marks = {};
+    for (const d of inMonth) {
+      const p1 = !!(days[d] && days[d].part_1), p2 = !!(days[d] && days[d].part_2);
+      if (p1 || p2) marks[d] = p1 && p2 ? 'b' : p2 ? 'a' : 'm';
+    }
+    rooms[id] = { booked: inMonth.filter((d) => days[d] && days[d].part_2), days: marks };
   }
   return { month, rooms };
 }
