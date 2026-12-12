@@ -1234,3 +1234,8 @@ body.menu-open .book-float{display:none}
 .perk-pill{transform:none;background:var(--taupe);color:rgba(255,255,255,.85)}
 .perk-pill svg{color:#E3D3B4}
 .perk-pill b{color:#fff}
+/* secondary button: soft grey block, taupe text */
+.btn.btn-soft{background:var(--bg);color:var(--taupe);font-size:13px;letter-spacing:.14em;padding:13px 18px}
+.btn.btn-soft:hover{background:var(--taupe);color:#fff}
+.card .foot{align-items:center}
+.card .foot .btn{white-space:nowrap}
