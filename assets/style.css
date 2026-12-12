@@ -804,3 +804,9 @@ main>.hero:first-child{padding-top:0}
 /* phone header: keep it on one line */
 @media (max-width:760px){.hdr2 .hdr-book{white-space:nowrap}.hdr2 .logo-stack .lg-name{font-size:16px;letter-spacing:.12em}.hdr2 .hdr-left{gap:12px}.lang-inline{font-size:12px}}
 @media (max-width:400px){.lang-inline{display:none}}
+/* header left: a step larger */
+.hdr2 .menu-toggle{font-size:16px;gap:14px}
+.hdr2 .menu-toggle svg{width:28px;height:28px}
+.lang-inline{font-size:16px;gap:16px}
+.hdr2 .hdr-left{gap:44px}
+@media (max-width:760px){.hdr2 .menu-toggle svg{width:26px;height:26px}.lang-inline{font-size:13px}.hdr2 .hdr-left{gap:14px}}
