@@ -1045,3 +1045,6 @@ main>.hero:first-child{padding-top:0}
 .meal-note svg{color:var(--taupe)}
 .gc-quote{font-family:var(--display);font-style:italic;font-weight:500;font-size:21px;line-height:1.3;color:var(--ink);margin:4px 0 2px}
 .gcard .gc-quote{margin-bottom:0}
+/* home hero title over two lines */
+.hero .hero-center h1.hero-title{max-width:38ch;text-wrap:balance}
+.hero .inner.hero-center{max-width:900px}
