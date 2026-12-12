@@ -58,19 +58,19 @@
     D.rooms.forEach(function (room, idx) {
       var res = state.results[room.id];
       var badge = '<span class="badge">Choose your dates</span>';
-      var cta = '<a class="btn ghost" href="#dates">Choose dates</a>';
-      var price = '<span class="small muted" style="font-weight:300">Price on the next step</span>';
+      var cta = '<a class="link" href="#dates">Choose dates</a>';
+      var price = '<span class="from">From $ 88 a night</span>';
       if (res === 'loading') badge = '<span class="badge">Checking…</span>';
       else if (res && res.available) {
         badge = '<span class="badge ok">Available for your dates</span>';
-        cta = '<a class="btn" href="' + (res.booking_url || bookUrl(room.id, ci, co)) + '">Book now</a>';
+        cta = '<a class="btn taupe" href="' + (res.booking_url || bookUrl(room.id, ci, co)) + '">Book now</a>';
         price = nights + (nights === 1 ? ' night' : ' nights') + '<small>price on the next step</small>';
       } else if (res && res.error) {
         badge = '<span class="badge no">' + (res.error.code === 'UNAVAILABLE' ? 'Not available on these dates' : 'Not possible: ' + res.error.message) + '</span>';
-        cta = '<a class="btn ghost" href="#flexible">See other dates</a>';
+        cta = '<a class="link" href="#flexible">See other dates</a>';
       } else if (res === 'offline') {
         badge = '<span class="badge">Check on the next step</span>';
-        cta = '<a class="btn" href="' + bookUrl(room.id, ci, co) + '">Book now</a>';
+        cta = '<a class="btn taupe" href="' + bookUrl(room.id, ci, co) + '">Book now</a>';
       }
       var el = document.createElement('article');
       el.className = 'card';

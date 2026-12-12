@@ -961,3 +961,37 @@ main>.hero:first-child{padding-top:0}
 .gal-sec .rev-nav button:hover{background:var(--taupe);color:#fff}
 .gal-sec .rev-nav button:disabled,.gal-sec .rev-nav button:disabled:hover{background:transparent;box-shadow:inset 0 0 0 1px rgba(116,101,69,.12);color:rgba(116,101,69,.3)}
 @media (max-width:640px){.ps-track img{flex-basis:78%}.ps-nav{display:flex}}
+
+/* book page in the home page language */
+.perk-note{display:flex;gap:16px;align-items:flex-start;margin:0 0 24px}
+.perk-note svg{color:var(--accent);flex:none;margin-top:-2px}
+.perk-note b{display:block;font-family:var(--display);font-weight:500;font-size:24px;line-height:1.2;color:var(--ink)}
+.perk-note span{font-size:15px;color:var(--muted)}
+#dates .search{background:var(--paper);border:0;padding:26px 28px;gap:20px}
+#dates .search label{font-family:var(--head);font-weight:500;font-size:12px;letter-spacing:.18em;color:var(--soft)}
+#dates .search input,#dates .search select{border:0;background:var(--bg);height:52px;padding:0 14px}
+#dates .search .btn{height:52px}
+.card{border:0}
+.card .body{padding:22px 24px 24px;gap:10px}
+.card h3{font-family:var(--display);font-weight:500;font-size:28px;letter-spacing:0;text-transform:none;font-variant-numeric:lining-nums;margin-top:4px}
+.badge{border:0;padding:0;font-family:var(--head);font-weight:500;font-size:11px;letter-spacing:.18em;color:var(--soft);display:inline-flex;align-items:center;gap:8px}
+.badge::before{content:"";width:7px;height:7px;border-radius:50%;background:#C9BFAF}
+.badge.ok{color:#4E5E38}.badge.ok::before{background:#7D8A63}
+.badge.no{color:#8A4A33}.badge.no::before{background:#C9876B}
+.card .chip{font-size:13px;padding:8px 12px;background:rgba(255,253,249,.92)}
+.card .link-btn{text-decoration:none;font-family:var(--display);font-style:italic;font-size:18px;color:var(--muted)}
+.card .link-btn:hover{color:var(--ink)}
+.card .foot{border-top:0;padding-top:18px}
+.card .foot .from{font-size:15px;color:var(--ink)}
+.card .foot .link{font-size:19px}
+#flexible .overview{border:0;background:var(--bg)}
+.month-nav button{border:0;background:var(--bg);color:var(--taupe);width:48px;height:48px}
+.month-nav button:hover{background:var(--taupe);color:#fff}
+.month-nav span{font-family:var(--display);font-size:24px;font-weight:500}
+.summary{border:0;background:var(--bg);padding:22px 26px}
+.summary .t{font-family:var(--display);font-size:22px;font-weight:500}
+.trust-wrap{border:0}
+.book-deals div{background:var(--paper)}
+.points{gap:28px}
+.points div{border-top:0;padding-top:0}
+.points h3{font-family:var(--display);font-weight:500;font-size:24px;letter-spacing:0;text-transform:none;margin-bottom:8px}
