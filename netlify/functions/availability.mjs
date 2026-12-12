@@ -55,11 +55,20 @@ export function bookedNights(raw, month) {
 async function loadMonth(month) {
   const res = await fetch('https://www.huurkalender.nl/plugins/ajax/get.php?booked', {
     method: 'POST',
-    headers: { 'content-type': 'application/x-www-form-urlencoded' },
+    headers: {
+      'content-type': 'application/x-www-form-urlencoded; charset=UTF-8',
+      'accept': 'application/json, text/javascript, */*; q=0.01',
+      'x-requested-with': 'XMLHttpRequest',
+      'origin': 'https://www.huurkalender.nl',
+      'referer': `https://www.huurkalender.nl/vacancy/all/summary-${ACCOUNT}.html`,
+      'user-agent': 'Mozilla/5.0 (compatible; FincaAquariusAvailability/1.0; +https://www.fincaaquarius.com)',
+    },
     body: new URLSearchParams({ id: ACCOUNT, type: 'booked', widget: '1', date: `${month}-01`, time: '2' }),
   });
-  if (!res.ok) throw new Error(`huurkalender ${res.status}`);
-  return bookedNights(await res.json(), month);
+  const text = await res.text();
+  if (!res.ok) throw new Error(`huurkalender ${res.status}: ${text.slice(0, 160)}`);
+  try { return bookedNights(JSON.parse(text), month); }
+  catch (e) { throw new Error(`huurkalender answer was not JSON: ${text.slice(0, 160)}`); }
 }
 
 async function loadStay(room, checkin, checkout) {
@@ -82,6 +91,6 @@ export default async (req) => {
     }
     return json({ error: 'Use ?month=YYYY-MM or ?room=ID&checkin=YYYY-MM-DD&checkout=YYYY-MM-DD' }, 400, 0);
   } catch (e) {
-    return json({ error: 'Availability could not be loaded' }, 502, 0);
+    return json({ error: 'Availability could not be loaded', detail: String(e && e.message || e) }, 502, 0);
   }
 };
