@@ -1,0 +1,249 @@
+(function () {
+  var D = window.FINCA;
+  var API = 'https://www.huurkalender.nl/api/calendar/';
+  var MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  var $ = function (id) { return document.getElementById(id); };
+
+  /* ---------- dates and prices ---------- */
+  function iso(d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+  function parse(s) { var p = s.split('-'); return new Date(+p[0], +p[1] - 1, +p[2]); }
+  function addDays(d, n) { var x = new Date(d); x.setDate(x.getDate() + n); return x; }
+  function nice(d) { return MONTHS[d.getMonth()] + ' ' + d.getDate(); }
+  function today() { var t = new Date(); return new Date(t.getFullYear(), t.getMonth(), t.getDate()); }
+  function rate(d) {
+    var md = (d.getMonth() + 1) * 100 + d.getDate();
+    var i = md <= 515 ? 0 : md <= 630 ? 1 : md <= 815 ? 2 : md <= 1115 ? 3 : md <= 1219 ? 4 : 5;
+    return D.seasons[i];
+  }
+  function total(start, nights, guests) {
+    var usd = 0, crc = 0;
+    for (var i = 0; i < nights; i++) { var r = rate(addDays(start, i)); usd += r[2]; crc += r[1]; }
+    if (guests > 2) { usd += 20 * nights; crc += 10000 * nights; }
+    var f = nights >= 28 ? 0.75 : nights >= 7 ? 6 / 7 : 1;
+    var note = nights >= 28 ? ', month discount included' : nights >= 7 ? ', week discount included' : '';
+    return '$ ' + Math.round(usd * f).toLocaleString('en-US') + ' (₡ ' + Math.round(crc * f).toLocaleString('de-DE') + ')' + note;
+  }
+  function bookUrl(id, a, b) {
+    return 'https://www.huurkalender.nl/vacancy/booking/nieuw-' + id + '.html?book_start=' + a + '&book_end=' + b;
+  }
+
+  /* ---------- Huurkalender API ---------- */
+  var cache = {};
+  function check(id, checkin, checkout) {
+    var key = id + checkin + checkout;
+    if (!cache[key]) {
+      cache[key] = fetch(API + id + '.json?checkin=' + checkin + '&checkout=' + checkout)
+        .then(function (r) { if (!r.ok) throw new Error('http'); return r.json(); });
+    }
+    return cache[key];
+  }
+  function pool(tasks, size) {
+    var i = 0, out = new Array(tasks.length);
+    function next() {
+      if (i >= tasks.length) return Promise.resolve();
+      var k = i++;
+      return tasks[k]().then(function (v) { out[k] = v; }, function () { out[k] = null; }).then(next);
+    }
+    var runners = [];
+    for (var n = 0; n < size; n++) runners.push(next());
+    return Promise.all(runners).then(function () { return out; });
+  }
+
+  /* ---------- cards (know your dates) ---------- */
+  var state = { results: {} };
+  function renderCards() {
+    var ci = $('checkin').value, co = $('checkout').value, g = +$('guests').value;
+    var nights = ci && co ? Math.round((parse(co) - parse(ci)) / 864e5) : 0;
+    $('cards').innerHTML = '';
+    D.rooms.forEach(function (room, idx) {
+      var res = state.results[room.id];
+      var badge = '<span class="badge">Choose your dates</span>';
+      var cta = '<a class="btn ghost" href="#dates">Choose dates</a>';
+      var price = '<span class="small muted" style="font-weight:300">Price on the next step</span>';
+      if (res === 'loading') badge = '<span class="badge">Checking…</span>';
+      else if (res && res.available) {
+        badge = '<span class="badge ok">Available for your dates</span>';
+        cta = '<a class="btn" href="' + (res.booking_url || bookUrl(room.id, ci, co)) + '">Book now</a>';
+        price = nights + (nights === 1 ? ' night' : ' nights') + '<small>price on the next step</small>';
+      } else if (res && res.error) {
+        badge = '<span class="badge no">' + (res.error.code === 'UNAVAILABLE' ? 'Not available on these dates' : 'Not possible: ' + res.error.message) + '</span>';
+        cta = '<a class="btn ghost" href="#flexible">See other dates</a>';
+      } else if (res === 'offline') {
+        badge = '<span class="badge">Check on the next step</span>';
+        cta = '<a class="btn" href="' + bookUrl(room.id, ci, co) + '">Book now</a>';
+      }
+      var el = document.createElement('article');
+      el.className = 'card';
+      el.innerHTML =
+        '<button class="photo" type="button" aria-label="Open photo gallery of ' + room.name + '"><img src="' + room.img + '" alt="' + room.name + '" loading="lazy">' +
+        '<span class="chip"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Gallery · ' + D.photos.length + ' photos</span></button>' +
+        '<div class="body">' + badge + '<h3>' + room.name + '</h3><p class="sub">' + room.view + ' · 2 guests + extra bed · ' + room.rating + '</p>' +
+        '<p class="sub">' + room.text + '</p>' +
+        '<button class="link-btn" type="button" style="align-self:flex-start">Show description</button>' +
+        '<div class="foot"><div class="price">' + price + '</div>' + cta + '</div></div>';
+      el.querySelector('.photo').addEventListener('click', function () { openGallery(idx, 0); });
+      el.querySelector('.link-btn').addEventListener('click', function () { openDetail(idx); });
+      $('cards').appendChild(el);
+    });
+  }
+
+  function search(ev) {
+    if (ev) ev.preventDefault();
+    var ci = $('checkin').value, co = $('checkout').value, st = $('search-status');
+    if (!ci || !co || co <= ci) { st.innerHTML = '<span class="error">Choose a check-out date after your check-in date.</span>'; return; }
+    if (parse(ci) < today()) { st.innerHTML = '<span class="error">Choose a check-in date from today.</span>'; return; }
+    st.textContent = 'Checking availability…';
+    D.rooms.forEach(function (r) { state.results[r.id] = 'loading'; });
+    renderCards();
+    Promise.all(D.rooms.map(function (r) {
+      return check(r.id, ci, co).then(function (j) { state.results[r.id] = j; }, function () { state.results[r.id] = 'offline'; });
+    })).then(function () {
+      var free = D.rooms.filter(function (r) { var x = state.results[r.id]; return x && x.available; }).length;
+      var off = D.rooms.some(function (r) { return state.results[r.id] === 'offline'; });
+      st.textContent = off ? 'Live availability could not be loaded. You can still continue: availability is checked on the next step.'
+        : free ? free + ' of ' + D.rooms.length + ' apartments are free from ' + nice(parse(ci)) + ' to ' + nice(parse(co)) + '.'
+        : 'No apartment is free on these dates. Try the calendar below to find other dates.';
+      renderCards();
+    });
+  }
+
+  /* ---------- month overview ---------- */
+  var ov = { y: 0, m: 0, nights: {}, sel: null };
+  function loadMonth() {
+    var dim = new Date(ov.y, ov.m + 1, 0).getDate();
+    $('month-label').textContent = MONTHS[ov.m] + ' ' + ov.y;
+    ov.nights = {};
+    drawOverview(true);
+    var first = new Date(ov.y, ov.m, 1);
+    var tasks = [];
+    D.rooms.forEach(function (room) {
+      for (var i = -1; i < dim; i++) {
+        (function (d) {
+          tasks.push(function () {
+            return check(room.id, iso(d), iso(addDays(d, 2))).then(function (j) { return { id: room.id, d: iso(d), ok: !!j.available }; });
+          });
+        })(addDays(first, i));
+      }
+    });
+    var token = ov.y * 12 + ov.m;
+    pool(tasks, 8).then(function (res) {
+      if (token !== ov.y * 12 + ov.m) return;
+      var win = {}, failed = 0;
+      res.forEach(function (r) { if (!r) { failed++; return; } win[r.id + r.d] = r.ok; });
+      D.rooms.forEach(function (room) {
+        ov.nights[room.id] = {};
+        for (var dd = 1; dd <= dim; dd++) {
+          var d = new Date(ov.y, ov.m, dd);
+          ov.nights[room.id][dd] = !!(win[room.id + iso(d)] || win[room.id + iso(addDays(d, -1))]);
+        }
+      });
+      ov.failed = failed === res.length;
+      drawOverview(false);
+    });
+  }
+  function drawOverview(loading) {
+    var dim = new Date(ov.y, ov.m + 1, 0).getDate(), t = today();
+    var cols = 'repeat(' + dim + ',minmax(0,1fr))';
+    var h = '<div class="ov-row"><div></div><div class="ov-days" style="grid-template-columns:' + cols + '">';
+    for (var d = 1; d <= dim; d++) { var wd = new Date(ov.y, ov.m, d).getDay(); h += '<div class="d' + (wd === 0 || wd === 6 ? ' we' : '') + '">' + d + '</div>'; }
+    h += '</div></div>';
+    D.rooms.forEach(function (room) {
+      h += '<div class="ov-row"><div>' + room.name + '<div class="small muted">' + room.view + '</div></div><div class="ov-days" style="grid-template-columns:' + cols + '">';
+      for (var d = 1; d <= dim; d++) {
+        var date = new Date(ov.y, ov.m, d), cls = 'cell', label = room.name + ', ' + nice(date);
+        if (date < t) { cls += ' past'; label += ', past'; }
+        else if (loading) { cls += ' loading'; }
+        else if (ov.failed) { label += ', unknown'; }
+        else if (!ov.nights[room.id][d]) { cls += ' booked'; label += ', booked'; }
+        else label += ', free';
+        if (ov.sel && ov.sel.id === room.id && d >= ov.sel.a && d <= (ov.sel.z || ov.sel.a)) cls += ' sel';
+        h += '<button type="button" class="' + cls + '" data-id="' + room.id + '" data-d="' + d + '" aria-label="' + label + '"></button>';
+      }
+      h += '</div></div>';
+    });
+    $('overview').innerHTML = h;
+    if (ov.failed) $('sum-e').textContent = 'Live availability could not be loaded right now. You can still choose nights: they are checked on the next step.';
+  }
+  function pickNight(id, d) {
+    var date = new Date(ov.y, ov.m, d), err = $('sum-e');
+    err.textContent = '';
+    if (date < today()) return;
+    var free = function (x) { return ov.failed || (ov.nights[id] && ov.nights[id][x]); };
+    if (!free(d)) { err.textContent = 'That night is already booked.'; return; }
+    var s = ov.sel;
+    if (!s || s.id !== id || s.z || d < s.a) { ov.sel = { id: id, a: d, z: null }; }
+    else {
+      for (var i = s.a; i <= d; i++) if (!free(i)) { err.textContent = 'There is a booked night in between. Choose a shorter stay.'; return; }
+      s.z = d;
+    }
+    drawOverview(false);
+    summarize();
+  }
+  function summarize() {
+    var s = ov.sel, link = $('sum-book');
+    if (!s) return;
+    var room = D.rooms.filter(function (r) { return r.id === s.id; })[0];
+    var last = s.z || s.a, n = last - s.a + 1, start = new Date(ov.y, ov.m, s.a), out = new Date(ov.y, ov.m, last + 1);
+    $('sum-t').textContent = room.name + ', ' + n + (n === 1 ? ' night' : ' nights');
+    $('sum-s').textContent = 'Arrive ' + nice(start) + ', leave ' + nice(out) + '. You see the price on the next step' + (n >= 28 ? ', with month discount.' : n >= 7 ? ', with week discount.' : '.');
+    link.href = bookUrl(room.id, iso(start), iso(out));
+    link.removeAttribute('aria-disabled');
+    check(room.id, iso(start), iso(out)).then(function (j) {
+      if (j && !j.available && j.error) $('sum-e').textContent = j.error.code === 'UNAVAILABLE' ? 'These nights cannot be booked together (the minimum stay may apply). Try adding a night.' : j.error.message;
+    }, function () {});
+  }
+
+  /* ---------- pop-ups ---------- */
+  var g = { room: 0, i: 0 }, lastFocus = null;
+  function show(m) { lastFocus = document.activeElement; m.hidden = false; var c = m.querySelector('[data-close]'); if (c) c.focus(); document.body.style.overflow = 'hidden'; }
+  function hide(m) { m.hidden = true; document.body.style.overflow = ''; if (lastFocus) lastFocus.focus(); }
+  function drawGallery() {
+    var p = D.photos[g.i];
+    $('g-name').textContent = D.rooms[g.room].name;
+    $('g-count').textContent = p.label + ' · ' + (g.i + 1) + ' of ' + D.photos.length;
+    $('g-img').src = p.src; $('g-img').alt = p.label;
+    $('g-thumbs').innerHTML = D.photos.map(function (x, i) {
+      return '<button type="button" class="' + (i === g.i ? 'on' : '') + '" data-i="' + i + '" aria-label="' + x.label + '"><img src="' + x.src + '" alt=""></button>';
+    }).join('');
+  }
+  function openGallery(room, i) { hide($('detail')); g.room = room; g.i = i; drawGallery(); show($('gallery')); }
+  function openDetail(idx) {
+    var r = D.rooms[idx];
+    $('d-img').src = r.img; $('d-img').alt = r.name;
+    $('d-name').textContent = r.name;
+    $('d-sub').textContent = '1 bedroom · 2 guests + extra bed · ' + r.view + ' · ' + r.rating;
+    $('d-view').textContent = r.view;
+    $('d-gal').onclick = function () { openGallery(idx, 0); };
+    $('d-book').onclick = function () { hide($('detail')); };
+    show($('detail'));
+  }
+
+  /* ---------- wire up ---------- */
+  var t = today(), ci = addDays(t, 14);
+  $('checkin').value = iso(ci); $('checkin').min = iso(t);
+  $('checkout').value = iso(addDays(ci, 3)); $('checkout').min = iso(addDays(t, 1));
+  $('search').addEventListener('submit', search);
+  $('g-prev').addEventListener('click', function () { g.i = (g.i + D.photos.length - 1) % D.photos.length; drawGallery(); });
+  $('g-next').addEventListener('click', function () { g.i = (g.i + 1) % D.photos.length; drawGallery(); });
+  $('g-thumbs').addEventListener('click', function (ev) { var b = ev.target.closest('button'); if (b) { g.i = +b.dataset.i; drawGallery(); } });
+  document.querySelectorAll('.modal').forEach(function (m) {
+    m.addEventListener('click', function (ev) { if (ev.target === m || ev.target.closest('[data-close]')) hide(m); });
+    m.addEventListener('keydown', function (ev) {
+      if (ev.key === 'Escape') hide(m);
+      if (m.id === 'gallery' && ev.key === 'ArrowRight') $('g-next').click();
+      if (m.id === 'gallery' && ev.key === 'ArrowLeft') $('g-prev').click();
+    });
+  });
+  $('overview').addEventListener('click', function (ev) { var b = ev.target.closest('.cell'); if (b) pickNight(+b.dataset.id, +b.dataset.d); });
+  $('sum-book').addEventListener('click', function (ev) { if (!ov.sel) { ev.preventDefault(); $('sum-e').textContent = 'Choose your nights in the calendar first.'; } });
+  $('prev').addEventListener('click', function () {
+    if (ov.y === t.getFullYear() && ov.m === t.getMonth()) return;
+    ov.m--; if (ov.m < 0) { ov.m = 11; ov.y--; } ov.sel = null; $('sum-e').textContent = ''; loadMonth();
+  });
+  $('next').addEventListener('click', function () { ov.m++; if (ov.m > 11) { ov.m = 0; ov.y++; } ov.sel = null; $('sum-e').textContent = ''; loadMonth(); });
+  ov.y = t.getFullYear(); ov.m = t.getMonth();
+  renderCards();
+  loadMonth();
+  var room = new URLSearchParams(location.search).get('room');
+  if (room) { var i = D.rooms.findIndex(function (r) { return String(r.id) === room; }); if (i >= 0) openDetail(i); }
+})();
