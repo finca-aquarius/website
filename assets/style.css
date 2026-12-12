@@ -2,9 +2,9 @@
   --bg:#F5F3EF;--paper:#FFFDF9;--ink:#2E2C2B;--muted:#5E5850;--soft:#857D73;
   --line:#2E2C2B;--hair:#DAD5CC;--taupe:#746545;--logo:#6B5B4B;
   --free:#DCE8D2;--free-line:#A9C196;
-  --sans:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
-  --head:Outfit,"DM Sans",system-ui,sans-serif;
-  --btn:Outfit,"DM Sans",system-ui,sans-serif;--quote:"Cormorant Garamond",Georgia,serif;
+  --sans:Lato,"Helvetica Neue",Arial,sans-serif;
+  --head:"Cormorant Garamond",Georgia,serif;
+  --btn:Lato,"Helvetica Neue",Arial,sans-serif;--quote:"Cormorant Garamond",Georgia,serif;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -556,13 +556,20 @@ p{margin:0 0 1em}
 /* score band under the hero: no bottom border */
 .ratings{border-bottom:0}
 
-/* typography: Outfit for headings and labels, DM Sans for text */
+/* typography: Cormorant Garamond for headings and titles (as in the hero), Lato for text, menu and buttons */
 body{font-weight:400}
-h1,h2,h3,.logo span,.t-txt b,.apt-body b,.glance-cards b,.amen b,.deals b,.story-points b,.facts-strip b,.steps b,.perk-banner b,.acc summary,.nav a,.pf-name{font-family:var(--head)}
-h1,h2,h3{font-weight:400;letter-spacing:.02em}
-.logo span{font-weight:400;letter-spacing:.04em}
-.btn{font-weight:500;letter-spacing:.06em}
+h1,h2,h3,.logo span,.t-txt b,.apt-body b,.glance-cards b,.amen b,.deals b,.story-points b,.facts-strip b,.meal-price,.g-score,.pf-score{font-family:var(--head);font-weight:500}
+h1,h2,h3{letter-spacing:.03em}
+h3{font-size:20px}
+.logo span{letter-spacing:.06em}
+.t-txt b,.apt-body b{font-size:22px}
+.glance-cards b{font-size:19px}
+.amen b,.deals b,.story-points b{font-size:16px}
+.nav a,.btn,.acc summary,.steps b,.perk-banner b,.pf-name{font-family:var(--sans)}
+.btn{font-weight:700;font-size:12px;letter-spacing:.12em}
 .faq-acc summary{font-family:var(--sans)}
 
 /* home tiles: text area in the page grey */
 .tile{background:var(--bg)}
+.tile{border:0}
+h1,h2,h3,.logo span,.t-txt b,.apt-body b,.glance-cards b,.amen b,.deals b,.story-points b,.facts-strip b,.meal-price,.g-score,.pf-score{font-variant-numeric:lining-nums}
