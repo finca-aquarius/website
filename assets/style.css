@@ -1025,3 +1025,18 @@ main>.hero:first-child{padding-top:0}
 /* intro text next to the glance panel: narrower measure, more air above the button */
 .split:has(.glance)>div:first-child>p:not(:has(.btn)){max-width:30em}
 .split:has(.glance)>div:first-child>p:has(.btn){margin-top:36px}
+
+/* kitchen page */
+.meals{margin-top:0;gap:20px}
+.sec-white .meal{background:var(--bg);border:0;padding:clamp(28px,3.4vw,44px)}
+.meal .eyebrow{margin-bottom:10px}
+.meal h3{font-family:var(--display);font-weight:500;font-size:34px;letter-spacing:0;text-transform:none;margin-bottom:4px}
+.meal-price{font-family:var(--display);font-weight:500;font-size:26px;font-variant-numeric:lining-nums;color:var(--taupe);margin-bottom:16px}
+.meal-price small{font-family:var(--sans);font-size:14px;color:var(--muted);font-weight:400}
+.meal p{color:var(--muted);max-width:34em}
+.meal-when{display:flex;align-items:center;gap:8px;font-size:14px;margin:6px 0 22px}
+.meal-when svg{color:var(--accent)}
+.gal-sec.gal-grey{background:var(--bg)}
+.gal-sec.gal-grey .rev-nav button{background:var(--paper)}
+.gal-sec.gal-grey .rev-nav button:hover{background:var(--taupe)}
+.gal-sec.gal-grey .rev-nav button:disabled{background:transparent}
