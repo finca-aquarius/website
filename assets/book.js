@@ -18,12 +18,26 @@
     return D.seasons[i];
   }
   function crc(n) { return '₡ ' + Math.round(n).toLocaleString('de-DE'); }
-  function perNight(start, nights, guests) {
+  var PRICES = {};                       // night prices from Huurkalender (dollars), per apartment and date
+  var USD_CRC = D.usdToCrc || 455;       // exchange rate used to show those prices in colones
+  // the night price of one apartment in colones: Huurkalender's price when known, otherwise the season rate
+  function nightCrc(id, date) {
+    var usd = id && PRICES[id] && PRICES[id][iso(date)];
+    return usd ? usd * USD_CRC : rate(date)[1];
+  }
+  function perNight(start, nights, guests, id) {
     var c = 0;
-    for (var i = 0; i < nights; i++) c += rate(addDays(start, i))[1];
+    for (var i = 0; i < nights; i++) c += nightCrc(id, addDays(start, i));
     if (guests > 2) c += 10000 * nights;
-    var f = nights >= 28 ? 0.75 : nights >= 7 ? 6 / 7 : 1;
-    return { avg: Math.round(c * f / nights / 100) * 100, total: Math.round(c * f / 100) * 100, note: nights >= 28 ? T('month discount included') : nights >= 7 ? T('week discount included') : '' };
+    // same discounts as Huurkalender: 15% from 7 nights
+    var f = nights >= 28 ? 0.75 : nights >= 7 ? 0.85 : 1;
+    return { avg: Math.round(c * f / nights / 500) * 500, total: Math.round(c * f / 500) * 500, note: nights >= 28 ? T('month discount included') : nights >= 7 ? T('week discount included') : '' };
+  }
+  // load the months of a stay first, so the prices come from Huurkalender
+  function pricesFor(ci, co) {
+    var a = parse(ci), z = parse(co), list = [];
+    for (var d = new Date(a.getFullYear(), a.getMonth(), 1); d < z; d = new Date(d.getFullYear(), d.getMonth() + 1, 1)) list.push(month(d.getFullYear(), d.getMonth()).catch(function () {}));
+    return Promise.all(list);
   }
   function lowest() { return Math.min.apply(null, D.seasons.map(function (s) { return s[1]; })); }
   // Huurkalender's booking form follows the site language via &lang= (gb, nl, de, es, fr)
@@ -61,6 +75,14 @@
     if (!cache[key]) {
       var ym = y + '-' + String(m + 1).padStart(2, '0');
       cache[key] = D.api ? getJSON(D.api + '?month=' + ym) : Promise.reject(new Error('no api'));
+      // remember Huurkalender's own night prices, so the site shows what the booking form will charge
+      cache[key].then(function (res) {
+        Object.keys((res && res.rooms) || {}).forEach(function (id) {
+          var p = res.rooms[id].prices || {};
+          PRICES[id] = PRICES[id] || {};
+          Object.keys(p).forEach(function (d) { PRICES[id][d] = p[d]; });
+        });
+      }, function () {});
       cache[key].catch(function () { delete cache[key]; });
     }
     return cache[key];
@@ -93,7 +115,7 @@
           var on = multi.picked.indexOf(room.id) > -1;
           cta = '<button class="btn ' + (on ? 'taupe' : 'btn-soft') + ' pick-btn" type="button" aria-pressed="' + on + '">' + (on ? '&#10003; ' + T('Selected') : T('Select this apartment')) + '</button>';
         }
-        var p = perNight(parse(ci), nights, Math.ceil(g / roomsWanted()));
+        var p = perNight(parse(ci), nights, Math.ceil(g / roomsWanted()), room.id);
         price = '<span class="from">' + crc(p.avg) + ' <small class="from-pre">' + T('a night') + '</small></span><small>' + T('{n} nights, about ₡ {t} in total', { n: nights, t: p.total.toLocaleString('de-DE') }) + (p.note ? ', ' + p.note : '') + '</small>';
       } else if (res && res.error) {
         badge = '<span class="badge no"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg>' + (res.error.code === 'UNAVAILABLE' ? T('Not available on these dates') : T('Not possible:') + ' ' + res.error.message) + '</span>';
@@ -184,7 +206,7 @@
     renderCards();
     Promise.all(D.rooms.map(function (r) {
       return check(r.id, ci, co).then(function (j) { state.results[r.id] = j; }, function () { state.results[r.id] = 'offline'; });
-    })).then(function () {
+    }).concat([pricesFor(ci, co)])).then(function () {
       var free = D.rooms.filter(function (r) { var x = state.results[r.id]; return x && x.available; }).length;
       var off = D.rooms.some(function (r) { return state.results[r.id] === 'offline'; });
       st.textContent = off ? T('Live availability could not be loaded. You can still continue: availability is checked on the next step.')
@@ -314,8 +336,12 @@
     }
     var n = Math.round((parse(s.z) - parse(s.a)) / 864e5);
     $('sum-t').textContent = T('{room}, {n} nights', { room: room.name, n: n });
-    var p = perNight(parse(s.a), n, 2);
-    $('sum-s').textContent = T('Arrive {a}, leave {b}. About ₡ {p} a night for 2 guests', { a: nice(parse(s.a)), b: nice(parse(s.z)), p: p.avg.toLocaleString('de-DE') }) + (p.note ? ', ' + p.note : '') + '. ' + T('Exact price on the next step.');
+    var showPrice = function () {
+      var p = perNight(parse(s.a), n, 2, s.id);
+      $('sum-s').textContent = T('Arrive {a}, leave {b}. About ₡ {p} a night for 2 guests', { a: nice(parse(s.a)), b: nice(parse(s.z)), p: p.avg.toLocaleString('de-DE') }) + (p.note ? ', ' + p.note : '') + '. ' + T('Exact price on the next step.');
+    };
+    showPrice();
+    pricesFor(s.a, s.z).then(function () { if (ov.sel === s) showPrice(); });
     link.href = bookUrl(room.id, s.a, s.z);
     link.removeAttribute('aria-disabled');
     check(room.id, s.a, s.z).then(function (j) {
@@ -430,7 +456,7 @@
     $('rc-hint').textContent = rc.step === 'z' ? T('Now choose your departure date.') + ' ' + T('Minimum stay 2 nights') + '.' : rc.step === 'done' ? T('Your dates are set. Click Arrival or Departure to change them.') : T('First choose your arrival date.');
     var link = $('rc-book');
     if (rc.z) {
-      var n = Math.round((parse(rc.z) - parse(rc.a)) / 864e5), p = perNight(parse(rc.a), n, 2);
+      var n = Math.round((parse(rc.z) - parse(rc.a)) / 864e5), p = perNight(parse(rc.a), n, 2, D.rooms[rc.idx].id);
       $('rc-t').textContent = T('Arrive {a}, leave {b}', { a: nice(parse(rc.a)), b: nice(parse(rc.z)) }) + ' · ' + T('{n} nights', { n: n }) + ' · ' + crc(p.avg) + ' ' + T('a night');
       link.href = bookUrl(room.id, rc.a, rc.z); link.removeAttribute('aria-disabled');
     } else {

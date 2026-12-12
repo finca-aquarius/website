@@ -8,12 +8,14 @@
 //   GET /.netlify/functions/availability?month=2027-01
 //     -> { month, rooms: { "19622": { booked: ["2027-01-03", ...] }, ... } }
 //        "booked" lists the nights that are taken (night of date D = D to D+1).
+//        "prices" holds Huurkalender's own night price per date (in the currency set there, now dollars).
 //
 //   GET /.netlify/functions/availability?room=19622&checkin=2027-01-10&checkout=2027-01-13
 //     -> Huurkalender's own answer for that stay ({ available, booking_url, error })
 
 const ACCOUNT = '19804';                    // Huurkalender summary calendar of the finca
 const ROOMS = ['19622', '19623', '19624'];  // Apartment 1, 2, 3
+const SERVICES = { '19622': '31934', '19623': '31935', '19624': '31936' }; // Huurkalender price setup per apartment
 const TTL = 5 * 60 * 1000;                  // keep answers for 5 minutes
 const cache = new Map();
 
@@ -74,6 +76,41 @@ async function loadMonth(month) {
   catch (e) { throw new Error(`huurkalender answer was not JSON: ${text.slice(0, 160)}`); }
 }
 
+const hkHeaders = {
+  'content-type': 'application/x-www-form-urlencoded; charset=UTF-8',
+  'accept': 'application/json, text/javascript, */*; q=0.01',
+  'x-requested-with': 'XMLHttpRequest',
+  'origin': 'https://www.huurkalender.nl',
+  'referer': `https://www.huurkalender.nl/vacancy/all/summary-${ACCOUNT}.html`,
+  'user-agent': 'Mozilla/5.0 (compatible; FincaAquariusAvailability/1.0; +https://www.fincaaquarius.com)',
+};
+
+// Night prices as set in Huurkalender, per apartment, for one month.
+async function loadPrices(month) {
+  const [y, m] = month.split('-').map(Number);
+  const last = new Date(Date.UTC(y, m, 0)).getUTCDate();
+  const out = {};
+  await Promise.all(ROOMS.map(async (id) => {
+    try {
+      const res = await fetch('https://www.huurkalender.nl/plugins/ajax/get_price.php?get_nightprice', {
+        method: 'POST', headers: hkHeaders,
+        body: new URLSearchParams({ action: 'get_nightprice', service_id: SERVICES[id], cal_id: id, start: `${month}-01`, end: `${month}-${String(last).padStart(2, '0')}`, lang: 'gb' }),
+      });
+      const raw = JSON.parse(await res.text());
+      const prices = {};
+      for (const [d, v] of Object.entries(raw || {})) { const n = Number(v); if (d.startsWith(month) && n > 0) prices[d] = n; }
+      out[id] = prices;
+    } catch (e) { out[id] = {}; }
+  }));
+  return out;
+}
+
+async function loadMonthWithPrices(month) {
+  const [data, prices] = await Promise.all([loadMonth(month), loadPrices(month)]);
+  for (const id of ROOMS) data.rooms[id].prices = prices[id] || {};
+  return data;
+}
+
 async function loadStay(room, checkin, checkout) {
   const url = `https://www.huurkalender.nl/api/calendar/${room}.json?checkin=${checkin}&checkout=${checkout}`;
   const res = await fetch(url);
@@ -86,7 +123,7 @@ export default async (req) => {
   try {
     if (isMonth(q.get('month'))) {
       const month = q.get('month');
-      return json(await cached(`m:${month}`, () => loadMonth(month)));
+      return json(await cached(`m:${month}`, () => loadMonthWithPrices(month)));
     }
     const room = q.get('room'), ci = q.get('checkin'), co = q.get('checkout');
     if (ROOMS.includes(room) && isDate(ci) && isDate(co) && co > ci) {
