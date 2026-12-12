@@ -17,22 +17,15 @@
     var i = md <= 515 ? 0 : md <= 630 ? 1 : md <= 815 ? 2 : md <= 1115 ? 3 : md <= 1219 ? 4 : 5;
     return D.seasons[i];
   }
-  function total(start, nights, guests) {
-    var usd = 0, crc = 0;
-    for (var i = 0; i < nights; i++) { var r = rate(addDays(start, i)); usd += r[2]; crc += r[1]; }
-    if (guests > 2) { usd += 20 * nights; crc += 10000 * nights; }
-    var f = nights >= 28 ? 0.75 : nights >= 7 ? 6 / 7 : 1;
-    var note = nights >= 28 ? ', month discount included' : nights >= 7 ? ', week discount included' : '';
-    return '$ ' + Math.round(usd * f).toLocaleString('en-US') + ' (₡ ' + Math.round(crc * f).toLocaleString('de-DE') + ')' + note;
-  }
+  function crc(n) { return '₡ ' + Math.round(n).toLocaleString('de-DE'); }
   function perNight(start, nights, guests) {
-    var usd = 0;
-    for (var i = 0; i < nights; i++) usd += rate(addDays(start, i))[2];
-    if (guests > 2) usd += 20 * nights;
+    var c = 0;
+    for (var i = 0; i < nights; i++) c += rate(addDays(start, i))[1];
+    if (guests > 2) c += 10000 * nights;
     var f = nights >= 28 ? 0.75 : nights >= 7 ? 6 / 7 : 1;
-    return { avg: Math.round(usd * f / nights), total: Math.round(usd * f), note: nights >= 28 ? T('month discount included') : nights >= 7 ? T('week discount included') : '' };
+    return { avg: Math.round(c * f / nights / 100) * 100, total: Math.round(c * f / 100) * 100, note: nights >= 28 ? T('month discount included') : nights >= 7 ? T('week discount included') : '' };
   }
-  function lowest() { return Math.min.apply(null, D.seasons.map(function (s) { return s[2]; })); }
+  function lowest() { return Math.min.apply(null, D.seasons.map(function (s) { return s[1]; })); }
   // Huurkalender's booking form follows the site language via &lang= (gb, nl, de, es, fr)
   var HK_LANG = { en: 'gb', nl: 'nl', de: 'de', es: 'es', fr: 'fr' }[(document.documentElement.lang || 'en').slice(0, 2)] || 'gb';
   function withLang(url) {
@@ -101,7 +94,7 @@
           cta = '<button class="btn ' + (on ? 'taupe' : 'btn-soft') + ' pick-btn" type="button" aria-pressed="' + on + '">' + (on ? '&#10003; ' + T('Selected') : T('Select this apartment')) + '</button>';
         }
         var p = perNight(parse(ci), nights, Math.ceil(g / roomsWanted()));
-        price = '<span class="from">$ ' + p.avg + ' <small class="from-pre">' + T('a night') + '</small></span><small>' + T('{n} nights, about $ {t} in total', { n: nights, t: p.total.toLocaleString('en-US') }) + (p.note ? ', ' + p.note : '') + '</small>';
+        price = '<span class="from">' + crc(p.avg) + ' <small class="from-pre">' + T('a night') + '</small></span><small>' + T('{n} nights, about ₡ {t} in total', { n: nights, t: p.total.toLocaleString('de-DE') }) + (p.note ? ', ' + p.note : '') + '</small>';
       } else if (res && res.error) {
         badge = '<span class="badge no"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg>' + (res.error.code === 'UNAVAILABLE' ? T('Not available on these dates') : T('Not possible:') + ' ' + res.error.message) + '</span>';
         cta = '<button class="btn btn-soft rc-open" type="button">' + T('See other dates') + '</button>'; price = ''; el_state = 'is-unavailable';
@@ -322,7 +315,7 @@
     var n = Math.round((parse(s.z) - parse(s.a)) / 864e5);
     $('sum-t').textContent = T('{room}, {n} nights', { room: room.name, n: n });
     var p = perNight(parse(s.a), n, 2);
-    $('sum-s').textContent = T('Arrive {a}, leave {b}. About $ {p} a night for 2 guests', { a: nice(parse(s.a)), b: nice(parse(s.z)), p: p.avg }) + (p.note ? ', ' + p.note : '') + '. ' + T('Exact price on the next step.');
+    $('sum-s').textContent = T('Arrive {a}, leave {b}. About ₡ {p} a night for 2 guests', { a: nice(parse(s.a)), b: nice(parse(s.z)), p: p.avg.toLocaleString('de-DE') }) + (p.note ? ', ' + p.note : '') + '. ' + T('Exact price on the next step.');
     link.href = bookUrl(room.id, s.a, s.z);
     link.removeAttribute('aria-disabled');
     check(room.id, s.a, s.z).then(function (j) {
@@ -438,7 +431,7 @@
     var link = $('rc-book');
     if (rc.z) {
       var n = Math.round((parse(rc.z) - parse(rc.a)) / 864e5), p = perNight(parse(rc.a), n, 2);
-      $('rc-t').textContent = T('Arrive {a}, leave {b}', { a: nice(parse(rc.a)), b: nice(parse(rc.z)) }) + ' · ' + T('{n} nights', { n: n }) + ' · $ ' + p.avg + ' ' + T('a night');
+      $('rc-t').textContent = T('Arrive {a}, leave {b}', { a: nice(parse(rc.a)), b: nice(parse(rc.z)) }) + ' · ' + T('{n} nights', { n: n }) + ' · ' + crc(p.avg) + ' ' + T('a night');
       link.href = bookUrl(room.id, rc.a, rc.z); link.removeAttribute('aria-disabled');
     } else {
       $('rc-t').textContent = rc.a ? T('{room}, arrive {date}', { room: room.name, date: nice(parse(rc.a)) }) : T('No dates selected yet');

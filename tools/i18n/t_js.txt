@@ -6,7 +6,7 @@
 Apartment 1 || Appartement 1 || Apartment 1 || Apartamento 1
 Apartment 2 || Appartement 2 || Apartment 2 || Apartamento 2
 Apartment 3 || Appartement 3 || Apartment 3 || Apartamento 3
-Arrive {a}, leave {b}. About $ {p} a night for 2 guests || Aankomst {a}, vertrek {b}. Ongeveer $ {p} per nacht voor 2 gasten || Anreise {a}, Abreise {b}. Etwa $ {p} pro Nacht für 2 Gäste || Llegada {a}, salida {b}. Unos $ {p} por noche para 2 huéspedes
+Arrive {a}, leave {b}. About ₡ {p} a night for 2 guests || Aankomst {a}, vertrek {b}. Ongeveer ₡ {p} per nacht voor 2 gasten || Anreise {a}, Abreise {b}. Etwa ₡ {p} pro Nacht für 2 Gäste || Llegada {a}, salida {b}. Unos ₡ {p} por noche para 2 huéspedes
 Arrive {a}, leave {b} || Aankomst {a}, vertrek {b} || Anreise {a}, Abreise {b} || Llegada {a}, salida {b}
 August 16 - November 15 || 16 augustus tot 15 november || 16. August bis 15. November || 16 de agosto al 15 de noviembre
 Available for your dates || Beschikbaar op jouw data || Verfügbar an Ihren Daten || Disponible en sus fechas
@@ -63,7 +63,7 @@ week discount included || weekkorting inbegrepen || Wochenrabatt inklusive || de
 {free} of {all} apartments are free from {a} to {b}. || {free} van de {all} appartementen zijn vrij van {a} tot {b}. || {free} von {all} Apartments sind vom {a} bis {b} frei. || {free} de {all} apartamentos están libres del {a} al {b}.
 {i} of {n} || {i} van {n} || {i} von {n} || {i} de {n}
 {n} nights || {n} nachten || {n} Nächte || {n} noches
-{n} nights, about $ {t} in total || {n} nachten, ongeveer $ {t} in totaal || {n} Nächte, etwa $ {t} insgesamt || {n} noches, unos $ {t} en total
+{n} nights, about ₡ {t} in total || {n} nachten, ongeveer ₡ {t} in totaal || {n} Nächte, etwa ₡ {t} insgesamt || {n} noches, unos ₡ {t} en total
 {n} photos || {n} foto's || {n} Fotos || {n} fotos
 {room}, arrive {date} || {room}, aankomst {date} || {room}, Anreise {date} || {room}, llegada {date}
 {room}, {n} nights || {room}, {n} nachten || {room}, {n} Nächte || {room}, {n} noches
