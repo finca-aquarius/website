@@ -128,7 +128,7 @@ LLMS = f"""# Finca Aquarius
 > Modern, self-sufficient eco-retreat and B&B with three apartments and a campsite in San Luis de Monteverde, Puntarenas, Costa Rica. Run by host Jan together with Connie. Website in English, Dutch, German, Spanish and French.
 
 ## Key facts
-- Location: San Luis de Monteverde, 10 minutes south of Santa Elena. The last stretch is an unpaved mountain road; a 4x4 is needed. Jan can arrange a transfer to Santa Elena.
+- Location: San Luis de Monteverde, 10 minutes south of Monteverde centre. The last stretch is an unpaved mountain road; a 4x4 is needed. Jan can arrange a transfer to Monteverde centre.
 - Apartments: 3 apartments (Apartment 1 valley view, Apartment 2 middle view, Apartment 3 side mountain view), about 54 m² each, king-size bed, extra bed for a 3rd guest, kitchenette with coffee and tea, desk, fast wifi, rain shower, private terrace with hammock, own entrance.
 - Prices for 2 guests: from about ₡ 40.000 to ₡ 90.000 a night depending on season (exact price on the booking form). Extra bed ₡ 10.000 a night. Children under 3 stay free. Discount from 7 nights.
 - Minimum stay: 2 nights. Booking direct includes one free breakfast for one guest.
