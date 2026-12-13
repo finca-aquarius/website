@@ -1510,7 +1510,5 @@ body.menu-open .book-float{display:none}
 @media (max-width:700px){.meals{grid-template-columns:minmax(0,1fr)}}
 /* safety net: nothing decorative may cause sideways scrolling */
 html,body{overflow-x:clip}
-/* while Netlify shows its "Powered by Netlify" badge, the floating book button sits just above it */
-body:has(#nl-badge-frame) .book-float{bottom:72px}
 /* images carry their real width and height (no layout shift); CSS keeps deciding the shown size */
 :where(img){height:auto;max-width:100%}
