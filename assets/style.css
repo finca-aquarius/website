@@ -1512,3 +1512,19 @@ body.menu-open .book-float{display:none}
 html,body{overflow-x:clip}
 /* images carry their real width and height (no layout shift); CSS keeps deciding the shown size */
 :where(img){height:auto;max-width:100%}
+
+/* rating bar on phones: one calm line with a single star */
+@media (max-width:600px){
+  .topbar{padding:8px 0}
+  .tb-rating{flex-wrap:nowrap;gap:8px;font-size:12px;white-space:nowrap}
+  .tb-rating .stars{font-size:0}
+  .tb-rating .stars::before{content:"\2605";font-size:13px;color:#F4B400}
+  .tb-scores{flex-wrap:nowrap;gap:12px}
+  .tb-scores b{font-size:12.5px;margin-right:1px}
+  .tb-com{display:none}
+}
+@media (max-width:370px){
+  .tb-rating{font-size:11px;gap:6px}
+  .tb-scores{gap:9px}
+  .tb-scores b{font-size:11.5px}
+}
