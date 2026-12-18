@@ -111,7 +111,10 @@
 "Opened": "Geopend",
 "Hi Jan, I would like to book {rooms} from {a} to {b} for {n} guests.": "Hoi Jan, ik wil graag {rooms} boeken van {a} tot {b} voor {n} gasten.",
 "Prefer one message?": "Liever één bericht?",
-"Send Jan your request on WhatsApp": "Stuur Jan je aanvraag via WhatsApp"
+"Send Jan your request on WhatsApp": "Stuur Jan je aanvraag via WhatsApp",
+"Bedroom with desk": "Slaapkamer met bureau",
+"Reading lamp by the window": "Leeslamp bij het raam",
+"Dining table": "Eettafel"
 },
 "de": {
 "1 bedroom · 2 guests + extra bed": "1 Schlafzimmer · 2 Gäste + Zustellbett",
@@ -222,7 +225,10 @@
 "Opened": "Geöffnet",
 "Hi Jan, I would like to book {rooms} from {a} to {b} for {n} guests.": "Hallo Jan, ich möchte gern {rooms} vom {a} bis {b} für {n} Gäste buchen.",
 "Prefer one message?": "Lieber eine Nachricht?",
-"Send Jan your request on WhatsApp": "Senden Sie Jan Ihre Anfrage per WhatsApp"
+"Send Jan your request on WhatsApp": "Senden Sie Jan Ihre Anfrage per WhatsApp",
+"Bedroom with desk": "Schlafzimmer mit Schreibtisch",
+"Reading lamp by the window": "Leselampe am Fenster",
+"Dining table": "Esstisch"
 },
 "es": {
 "1 bedroom · 2 guests + extra bed": "1 dormitorio · 2 huéspedes + cama extra",
@@ -333,7 +339,10 @@
 "Opened": "Abierto",
 "Hi Jan, I would like to book {rooms} from {a} to {b} for {n} guests.": "Hola Jan, me gustaría reservar {rooms} del {a} al {b} para {n} huéspedes.",
 "Prefer one message?": "¿Prefiere un solo mensaje?",
-"Send Jan your request on WhatsApp": "Envíele su solicitud a Jan por WhatsApp"
+"Send Jan your request on WhatsApp": "Envíele su solicitud a Jan por WhatsApp",
+"Bedroom with desk": "Dormitorio con escritorio",
+"Reading lamp by the window": "Lámpara de lectura junto a la ventana",
+"Dining table": "Mesa de comedor"
 },
 "fr": {
 "1 bedroom · 2 guests + extra bed": "1 chambre · 2 personnes + lit d'appoint",
@@ -444,7 +453,10 @@
 "Opened": "Ouvert",
 "Hi Jan, I would like to book {rooms} from {a} to {b} for {n} guests.": "Bonjour Jan, je voudrais réserver {rooms} du {a} au {b} pour {n} personnes.",
 "Prefer one message?": "Vous préférez un seul message ?",
-"Send Jan your request on WhatsApp": "Envoyez votre demande à Jan sur WhatsApp"
+"Send Jan your request on WhatsApp": "Envoyez votre demande à Jan sur WhatsApp",
+"Bedroom with desk": "Chambre avec bureau",
+"Reading lamp by the window": "Lampe de lecture près de la fenêtre",
+"Dining table": "Table à manger"
 }
 };
   var d = D[L] || {};

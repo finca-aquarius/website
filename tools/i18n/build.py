@@ -72,6 +72,7 @@ def translate_finca(js,lang):
     for r in D['rooms']:
         for k in ('name','view','text','rating'): r[k]=g(r[k])
         r['img']='../'+r['img']
+        for p in r.get('photos',[]): p['label']=g(p['label']); p['src']='../'+p['src']
     for p in D['photos']: p['label']=g(p['label']); p['src']='../'+p['src']
     for s in D['seasons']: s[0]=g(s[0])
     return js[:m.start(1)]+json.dumps(D,ensure_ascii=False)+js[m.end(1):]

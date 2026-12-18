@@ -128,7 +128,7 @@
       el.className = 'card' + (el_state ? ' ' + el_state : '');
       el.innerHTML =
         '<button class="photo" type="button" aria-label="' + T('Open photo gallery of {name}', { name: room.name }) + '"><img src="' + room.img + '" alt="' + room.name + '" loading="lazy">' +
-        '<span class="chip"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>' + T('{n} photos', { n: D.photos.length }) + '</span></button>' +
+        '<span class="chip"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>' + T('{n} photos', { n: photosOf(room).length }) + '</span></button>' +
         '<div class="body">' + badge + '<h3>' + room.name + '</h3><p class="sub">' + room.view + '</p>' +
         '<p class="sub room-text">' + room.text + '</p>' +
         '<p class="sub rating"><span class="stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span> ' + room.rating + '</p>' +
@@ -353,12 +353,14 @@
   var g = { room: 0, i: 0 }, lastFocus = null;
   function show(m) { lastFocus = document.activeElement; m.hidden = false; var c = m.querySelector('[data-close]'); if (c) c.focus(); document.body.style.overflow = 'hidden'; }
   function hide(m) { m.hidden = true; document.body.style.overflow = ''; if (lastFocus) lastFocus.focus(); }
+  // each apartment has its own photos; D.photos is only a fallback
+  function photosOf(r) { return (r && r.photos && r.photos.length) ? r.photos : D.photos; }
   function drawGallery() {
-    var p = D.photos[g.i];
+    var P = photosOf(D.rooms[g.room]), p = P[g.i];
     $('g-name').textContent = D.rooms[g.room].name;
-    $('g-count').textContent = p.label + ' · ' + T('{i} of {n}', { i: g.i + 1, n: D.photos.length });
-    $('g-img').src = p.src; $('g-img').alt = p.label;
-    $('g-thumbs').innerHTML = D.photos.map(function (x, i) {
+    $('g-count').textContent = T(p.label) + ' · ' + T('{i} of {n}', { i: g.i + 1, n: P.length });
+    $('g-img').src = p.src; $('g-img').alt = T(p.label);
+    $('g-thumbs').innerHTML = P.map(function (x, i) {
       return '<button type="button" class="' + (i === g.i ? 'on' : '') + '" data-i="' + i + '" aria-label="' + x.label + '"><img src="' + x.src + '" alt=""></button>';
     }).join('');
   }
@@ -531,8 +533,8 @@
     search();
   }
   if ($('gallery')) {
-    $('g-prev').addEventListener('click', function () { g.i = (g.i + D.photos.length - 1) % D.photos.length; drawGallery(); });
-    $('g-next').addEventListener('click', function () { g.i = (g.i + 1) % D.photos.length; drawGallery(); });
+    $('g-prev').addEventListener('click', function () { var n = photosOf(D.rooms[g.room]).length; g.i = (g.i + n - 1) % n; drawGallery(); });
+    $('g-next').addEventListener('click', function () { g.i = (g.i + 1) % photosOf(D.rooms[g.room]).length; drawGallery(); });
     $('g-thumbs').addEventListener('click', function (ev) { var b = ev.target.closest('button'); if (b) { g.i = +b.dataset.i; drawGallery(); } });
   }
   document.querySelectorAll('.modal').forEach(function (m) {

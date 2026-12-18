@@ -107,3 +107,6 @@ Opened || Geopend || Geöffnet || Abierto || Ouvert
 Hi Jan, I would like to book {rooms} from {a} to {b} for {n} guests. || Hoi Jan, ik wil graag {rooms} boeken van {a} tot {b} voor {n} gasten. || Hallo Jan, ich möchte gern {rooms} vom {a} bis {b} für {n} Gäste buchen. || Hola Jan, me gustaría reservar {rooms} del {a} al {b} para {n} huéspedes. || Bonjour Jan, je voudrais réserver {rooms} du {a} au {b} pour {n} personnes.
 Prefer one message? || Liever één bericht? || Lieber eine Nachricht? || ¿Prefiere un solo mensaje? || Vous préférez un seul message ?
 Send Jan your request on WhatsApp || Stuur Jan je aanvraag via WhatsApp || Senden Sie Jan Ihre Anfrage per WhatsApp || Envíele su solicitud a Jan por WhatsApp || Envoyez votre demande à Jan sur WhatsApp
+Bedroom with desk || Slaapkamer met bureau || Schlafzimmer mit Schreibtisch || Dormitorio con escritorio || Chambre avec bureau
+Reading lamp by the window || Leeslamp bij het raam || Leselampe am Fenster || Lámpara de lectura junto a la ventana || Lampe de lecture près de la fenêtre
+Dining table || Eettafel || Esstisch || Mesa de comedor || Table à manger
